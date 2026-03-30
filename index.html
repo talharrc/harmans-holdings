@@ -1,1490 +1,1828 @@
-
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Harmans Holdings</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ══════════════════════════════════════
-   DESERT PEARL THEME — Harmans Holdings
-   Sandy ivory · Terracotta · Dark Brown
-   Arabic geometric · Warm prestige
-══════════════════════════════════════ */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmans Holdings - Manpower Recruitment | Saudi Arabia & Bangladesh</title>
+    <meta name="description" content="Premium manpower recruitment services connecting Saudi Arabia and Bangladesh. Skilled, semi-skilled, and unskilled workers for Vision 2030 projects.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-:root{
-  --bg:        #fdf8f0;
-  --bg2:       #f5ede0;
-  --bg3:       #ede0d0;
-  --dark:      #2a1a0e;
-  --dark2:     #1a0e06;
-  --terra:     #b85c38;
-  --terra2:    #9a4a2a;
-  --bronze:    #c9a06a;
-  --text:      #3a2412;
-  --muted:     #9a8070;
-  --border:    #e8d8c4;
-  --card:      #ffffff;
-  --radius:    8px;
-  --ease:      0.28s ease;
-  --nav-h:     72px;
-}
+        :root {
+            --primary: #1a4d2e;
+            --primary-dark: #0f2e1c;
+            --accent: #c49b2e;
+            --gold: #d4af37;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --border: #e0e0e0;
+        }
 
-html{scroll-behavior:smooth;}
-body{
-  font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  overflow-x:hidden;
-  line-height:1.6;
-}
-/* Serif headings */
-h1,h2,h3,.hero-h,.section-title,.about-quote,.testi-card::before{
-  font-family:'Playfair Display',Georgia,serif;
-}
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            transition: direction 0.3s;
+        }
 
-/* RTL support */
-body.rtl{direction:rtl;text-align:right;}
-body.rtl .nav-links{flex-direction:row-reverse;}
-body.rtl .hero-content{order:1;}
-body.rtl .hero-visual{order:0;}
-body.rtl .srv-arrow{transform:scaleX(-1);}
-body.rtl .kicker::before{margin-right:0;margin-left:8px;}
+        body[dir="rtl"] {
+            direction: rtl;
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+        }
 
-/* ─── SCROLLBAR ─── */
-::-webkit-scrollbar{width:6px;}
-::-webkit-scrollbar-track{background:var(--bg2);}
-::-webkit-scrollbar-thumb{background:var(--terra);border-radius:3px;}
+        body[lang="bn"] {
+            font-family: 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+        }
 
-/* ─── UTILITY ─── */
-.section{padding:88px 0;}
-.container{max-width:1180px;margin:0 auto;padding:0 28px;}
-.section-tag{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;
-  color:var(--terra);margin-bottom:14px;font-weight:700;
-}
-.section-tag::before{content:'';width:16px;height:2px;background:var(--terra);flex-shrink:0;}
-body.rtl .section-tag::before{order:1;}
-.section-title{
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:clamp(1.9rem,4vw,3rem);font-weight:900;
-  line-height:1.1;color:var(--dark);letter-spacing:-0.5px;
-}
-.section-title em{font-style:italic;color:var(--terra);font-weight:700;}
+        /* Header */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
 
-/* Reveal animation */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
-.reveal.visible{opacity:1;transform:none;}
+        .header-top {
+            background: var(--primary);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
 
-/* Geometric ring slow rotation */
-@keyframes spin-cw  { to { transform: rotate(405deg); } }
-@keyframes spin-ccw { to { transform: rotate(-405deg); } }
-.geo-r1{ animation: spin-cw  80s linear infinite; transform-origin:center; }
-.geo-r2{ animation: spin-ccw 60s linear infinite; transform-origin:center; }
-.geo-r3{ animation: spin-cw  45s linear infinite; transform-origin:center; }
-.geo-r4{ animation: spin-ccw 30s linear infinite; transform-origin:center; }
-.geo-r5{ animation: spin-cw  20s linear infinite; transform-origin:center; }
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
 
-/* ─────────────────────────────────────
-   NAVBAR
-───────────────────────────────────── */
-.nav{
-  position:sticky;top:0;z-index:1000;
-  background:rgba(253,248,240,0.96);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-bottom:2.5px solid var(--terra);
-  height:var(--nav-h);
-  display:flex;align-items:center;
-}
-.nav-inner{
-  display:flex;align-items:center;justify-content:space-between;
-  width:100%;max-width:1180px;margin:0 auto;padding:0 28px;
-}
-/* Logo */
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.logo-mark{
-  width:36px;height:36px;background:var(--terra);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  font-size:1rem;font-weight:900;color:#fdf8f0;
-}
-.logo-text{
-  font-size:0.85rem;font-weight:900;letter-spacing:5px;
-  color:var(--dark);text-transform:uppercase;line-height:1.1;
-}
-.logo-sub{font-size:0.38rem;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-top:2px;}
-/* Nav links */
-.nav-links{display:flex;align-items:center;gap:32px;}
-.nav-links a{
-  font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;
-  color:var(--muted);text-decoration:none;transition:color var(--ease);font-weight:600;
-}
-.nav-links a:hover{color:var(--terra);}
-/* Nav right */
-.nav-right{display:flex;align-items:center;gap:14px;}
-.lang-btns{display:flex;gap:4px;}
-.lang-btn{
-  font-size:0.62rem;font-weight:700;letter-spacing:1px;
-  padding:4px 9px;border:1px solid var(--border);
-  background:transparent;color:var(--muted);cursor:pointer;
-  transition:all var(--ease);text-transform:uppercase;border-radius:3px;
-}
-.lang-btn.on,.lang-btn:hover{background:var(--terra);border-color:var(--terra);color:#fff;}
-.cta-nav{
-  font-size:0.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
-  background:var(--dark);color:var(--bg);
-  padding:9px 20px;border:none;cursor:pointer;
-  transition:background var(--ease);text-decoration:none;display:inline-block;
-}
-.cta-nav:hover{background:var(--terra);}
-/* Mobile menu */
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
-.hamburger span{width:22px;height:2px;background:var(--dark);display:block;transition:all var(--ease);}
-@media(max-width:900px){
-  .nav-links,.nav-right .cta-nav{display:none;}
-  .hamburger{display:flex;}
-  .mobile-menu{
-    display:none;position:fixed;inset:var(--nav-h) 0 0 0;
-    background:var(--bg);z-index:999;flex-direction:column;
-    align-items:center;justify-content:center;gap:28px;
-    border-top:2px solid var(--terra);
-  }
-  .mobile-menu.open{display:flex;}
-  .mobile-menu a{
-    font-size:1.2rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
-    color:var(--dark);text-decoration:none;
-  }
-  .mobile-menu .lang-btns{margin-top:8px;}
-}
+        .contact-info {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
 
-/* ─────────────────────────────────────
-   HERO
-───────────────────────────────────── */
-.hero{
-  min-height:calc(100vh - var(--nav-h));
-  display:flex;flex-direction:column;
-  background:var(--bg);
-}
-.hero-main{
-  flex:1;display:flex;align-items:stretch;
-}
-.hero-content{
-  flex:1;padding:72px 28px 72px calc((100vw - 1180px)/2 + 28px);
-  display:flex;flex-direction:column;justify-content:center;
-  max-width:min(65%, 720px);
-}
-@media(max-width:1180px){.hero-content{padding:72px 28px;}}
-.hero-kicker{
-  display:flex;align-items:center;gap:9px;
-  font-size:0.68rem;letter-spacing:3px;text-transform:uppercase;
-  color:var(--terra);margin-bottom:20px;font-weight:700;
-}
-.hero-kicker::before{content:'';width:20px;height:2px;background:var(--terra);flex-shrink:0;}
-.hero-h{
-  font-size:clamp(2.8rem,5.5vw,4.4rem);font-weight:900;
-  line-height:1.05;color:var(--dark);letter-spacing:-1px;
-  margin-bottom:20px;
-}
-.hero-h em{font-style:italic;color:var(--terra);font-weight:700;}
-.hero-p{
-  font-size:1.05rem;color:var(--muted);line-height:1.8;
-  max-width:480px;margin-bottom:32px;
-}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
-.btn-primary{
-  display:inline-block;background:var(--dark);color:var(--bg);
-  font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
-  padding:14px 28px;text-decoration:none;transition:background var(--ease);border:2px solid var(--dark);
-}
-.btn-primary:hover{background:var(--terra);border-color:var(--terra);}
-.btn-ghost{
-  display:inline-flex;align-items:center;gap:7px;
-  font-size:0.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
-  color:var(--terra);text-decoration:none;border-bottom:2px solid var(--terra);padding-bottom:2px;
-  transition:color var(--ease);
-}
-.btn-ghost:hover{color:var(--terra2);}
-.hero-trust{
-  display:flex;align-items:center;gap:20px;margin-top:36px;
-  padding-top:28px;border-top:1px solid var(--border);
-}
-.trust-item{display:flex;flex-direction:column;}
-.trust-n{font-size:1.5rem;font-weight:900;color:var(--dark);line-height:1;}
-.trust-l{font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px;}
-.trust-div{width:1px;height:36px;background:var(--border);}
+        .contact-info a {
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
 
-/* Hero visual panel */
-.hero-visual{
-  flex:0 0 38%;background:var(--bg2);
-  display:flex;align-items:center;justify-content:center;
-  position:relative;overflow:hidden;
-  background-image:
-    repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 28px,
-      rgba(184,92,56,0.03) 28px,
-      rgba(184,92,56,0.03) 29px
-    );
-}
-/* Arabic geometric star pattern in CSS */
-.geo-container{
-  position:relative;width:260px;height:260px;
-  display:flex;align-items:center;justify-content:center;
-}
-.geo-ring{
-  position:absolute;border:var(--thick,1px) solid var(--col,rgba(184,92,56,0.15));
-  transform:rotate(var(--rot,0deg));
-}
-.geo-r1{width:240px;height:240px;--rot:45deg;--thick:14px;--col:rgba(184,92,56,0.07);}
-.geo-r2{width:200px;height:200px;--rot:22.5deg;--thick:8px;--col:rgba(184,92,56,0.1);}
-.geo-r3{width:160px;height:160px;--rot:45deg;--thick:5px;--col:rgba(184,92,56,0.16);}
-.geo-r4{width:120px;height:120px;--rot:22.5deg;--thick:3px;--col:rgba(184,92,56,0.22);}
-.geo-r5{width:80px;height:80px;--rot:45deg;--thick:2px;--col:rgba(184,92,56,0.35);}
-.geo-core{
-  width:24px;height:24px;background:var(--terra);
-  transform:rotate(45deg);opacity:0.9;
-  box-shadow:0 0 0 6px rgba(184,92,56,0.12),0 0 0 12px rgba(184,92,56,0.06);
-}
-/* Corner ornaments */
-.hero-visual::before,.hero-visual::after{
-  content:'';position:absolute;
-  width:70px;height:70px;
-  border:1.5px solid rgba(184,92,56,0.14);
-}
-.hero-visual::before{top:24px;right:24px;transform:rotate(45deg);}
-.hero-visual::after{bottom:24px;left:24px;transform:rotate(45deg);}
-/* Country flags */
-.hero-flags{
-  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
-  display:flex;gap:8px;
-}
-.flag-tag{
-  font-size:0.62rem;letter-spacing:1px;color:var(--muted);
-  background:rgba(253,248,240,0.88);padding:4px 10px;white-space:nowrap;
-}
-@media(max-width:900px){
-  .hero-main{flex-direction:column;}
-  .hero-visual{display:none;}
-  .hero-content{max-width:100%;padding:48px 28px;}
-}
+        .lang-switch {
+            display: flex;
+            gap: 10px;
+        }
 
-/* Dark stats strip */
-.stats-strip{
-  background:var(--dark2);display:flex;
-  border-top:3px solid var(--terra);
-}
-.stat-item{
-  flex:1;padding:28px 16px;text-align:center;
-  border-right:1px solid rgba(255,255,255,0.04);
-  position:relative;
-}
-.stat-item:last-child{border-right:none;}
-.stat-n{
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:2.2rem;font-weight:900;color:var(--bg);
-  line-height:1;margin-bottom:6px;letter-spacing:-1px;
-}
-.stat-n span{font-size:1.1rem;color:var(--terra);font-weight:700;}
-.stat-l{font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:rgba(201,160,106,0.7);}
-@media(max-width:600px){.stat-n{font-size:1.6rem;}}
+        .lang-switch button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+        }
 
-/* ─────────────────────────────────────
-   ABOUT / INTRO
-───────────────────────────────────── */
-.about{background:var(--bg);border-bottom:1px solid var(--border);}
-.about-inner{
-  display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;
-}
-.about-text .section-tag{display:inline-flex;}
-.about-text .section-title{margin-bottom:18px;}
-.about-lead{
-  font-size:1.05rem;color:var(--muted);line-height:1.85;margin-bottom:24px;
-}
-.about-points{display:flex;flex-direction:column;gap:12px;}
-.apoint{display:flex;align-items:flex-start;gap:12px;}
-.apoint-dot{
-  width:8px;height:8px;background:var(--terra);
-  flex-shrink:0;margin-top:7px;transform:rotate(45deg);
-}
-.apoint-text{font-size:0.88rem;color:var(--muted);line-height:1.7;}
-.apoint-text strong{color:var(--dark);}
-/* About visual */
-.about-visual{
-  background:var(--bg2);padding:36px;
-  border:1px solid var(--border);position:relative;
-}
-.about-visual::before{
-  content:'';position:absolute;top:-6px;left:-6px;right:6px;bottom:6px;
-  border:2px solid rgba(184,92,56,0.2);pointer-events:none;
-}
-.about-quote{
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:1.15rem;font-style:italic;color:var(--dark);
-  line-height:1.75;margin-bottom:20px;padding-bottom:20px;
-  border-bottom:1px solid var(--border);
-}
-.about-quote::before{
-  content:'"';
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:4rem;color:var(--terra);line-height:0.4;
-  display:block;margin-bottom:14px;font-style:normal;
-}
-.about-sig{display:flex;align-items:center;gap:12px;}
-.about-sig-mark{
-  width:36px;height:36px;background:var(--terra);
-  display:flex;align-items:center;justify-content:center;
-  font-size:0.9rem;font-weight:900;color:#fff;flex-shrink:0;
-}
-.about-sig-name{font-size:0.82rem;font-weight:700;color:var(--dark);}
-.about-sig-title{font-size:0.68rem;letter-spacing:1px;color:var(--muted);text-transform:uppercase;}
-@media(max-width:860px){
-  .about-inner{grid-template-columns:1fr;gap:36px;}
-}
+        .lang-switch button:hover {
+            background: rgba(255,255,255,0.3);
+        }
 
-/* ─────────────────────────────────────
-   SERVICES
-───────────────────────────────────── */
-.services{background:var(--bg2);}
-.srv-head{
-  display:flex;align-items:flex-end;justify-content:space-between;
-  margin-bottom:48px;gap:20px;
-}
-.srv-all{
-  font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;
-  color:var(--terra);text-decoration:none;
-  border-bottom:1px solid var(--terra);padding-bottom:2px;
-  font-weight:700;white-space:nowrap;
-}
-.srv-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
-}
-@media(max-width:900px){.srv-grid{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:520px){.srv-grid{grid-template-columns:1fr;}}
-.srv-card{
-  background:var(--card);
-  border:1px solid var(--border);border-top:3.5px solid var(--terra);
-  padding:30px 24px;
-  transition:transform var(--ease),box-shadow var(--ease),border-color var(--ease);
-  position:relative;overflow:hidden;
-}
-.srv-card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 20px 48px rgba(184,92,56,0.1);
-  border-color:rgba(184,92,56,0.3);
-}
-.srv-icon{
-  width:48px;height:48px;background:var(--bg2);
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:18px;font-size:1.3rem;
-  border:1px solid var(--border);
-  transition:background var(--ease);
-}
-.srv-card:hover .srv-icon{background:rgba(184,92,56,0.08);}
-.srv-num{
-  position:absolute;top:14px;right:16px;
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:3rem;font-weight:900;color:rgba(42,26,14,0.035);
-  line-height:1;pointer-events:none;font-style:italic;
-}
-.srv-title{
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:1.05rem;font-weight:700;color:var(--dark);margin-bottom:10px;
-}
-.srv-desc{font-size:0.83rem;color:var(--muted);line-height:1.75;}
-.srv-arrow{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;
-  color:var(--terra);margin-top:16px;font-weight:700;
-  transition:gap var(--ease);
-}
-.srv-card:hover .srv-arrow{gap:10px;}
+        .lang-switch button.active {
+            background: var(--gold);
+            color: var(--primary-dark);
+        }
 
-/* ─────────────────────────────────────
-   PORTFOLIO
-───────────────────────────────────── */
-.portfolio{background:var(--bg);}
-.port-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;}
-.port-filter{
-  font-size:0.68rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;
-  padding:7px 16px;border:1px solid var(--border);
-  background:transparent;color:var(--muted);cursor:pointer;
-  transition:all var(--ease);border-radius:3px;
-}
-.port-filter.on,.port-filter:hover{background:var(--dark);border-color:var(--dark);color:var(--bg);}
-.port-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-}
-@media(max-width:860px){.port-grid{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:520px){.port-grid{grid-template-columns:1fr;}}
-.port-item{
-  background:var(--card);border:1px solid var(--border);
-  overflow:hidden;cursor:pointer;position:relative;
-  transition:transform var(--ease),box-shadow var(--ease);
-}
-.port-item:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(42,26,14,0.1);}
-.port-img{
-  height:180px;overflow:hidden;background:var(--bg2);
-  display:flex;align-items:center;justify-content:center;
-  font-size:3rem;position:relative;
-}
-.port-img::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(to bottom,transparent 50%,rgba(42,26,14,0.3));
-  opacity:0;transition:opacity var(--ease);
-}
-.port-item:hover .port-img::after{opacity:1;}
-.port-overlay{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:12px;background:var(--terra);color:#fff;
-  font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;
-  transform:translateY(100%);transition:transform var(--ease);
-}
-.port-item:hover .port-overlay{transform:translateY(0);}
-.port-body{padding:18px;}
-.port-cat{
-  font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;
-  color:var(--terra);font-weight:700;margin-bottom:6px;
-}
-.port-title{font-size:0.9rem;font-weight:800;color:var(--dark);margin-bottom:6px;}
-.port-desc{font-size:0.78rem;color:var(--muted);line-height:1.6;}
+        .nav-main {
+            padding: 15px 0;
+        }
 
-/* ─────────────────────────────────────
-   TESTIMONIALS
-───────────────────────────────────── */
-.testimonials{background:var(--dark2);padding:88px 0;}
-.testimonials .section-tag{color:var(--terra);}
-.testimonials .section-title{color:var(--bg);}
-.testi-slider{
-  overflow:hidden;margin-top:48px;position:relative;
-}
-.testi-track{
-  display:flex;transition:transform 0.5s cubic-bezier(.4,0,.2,1);
-}
-.testi-card{
-  flex:0 0 calc(33.33% - 14px);margin-right:20px;
-  background:rgba(255,255,255,0.035);
-  border:1px solid rgba(255,255,255,0.06);
-  border-top:2px solid rgba(184,92,56,0.4);
-  padding:32px 28px;position:relative;
-}
-.testi-card::before{
-  content:'"';font-size:4.5rem;color:var(--terra);
-  line-height:0.4;display:block;margin-bottom:18px;
-  font-family:'Playfair Display',Georgia,serif;font-weight:700;
-}
-.testi-text{
-  font-size:0.9rem;color:rgba(253,248,240,0.7);line-height:1.8;
-  margin-bottom:20px;
-}
-.testi-author{display:flex;align-items:center;gap:12px;}
-.testi-avatar{
-  width:38px;height:38px;background:var(--terra);
-  display:flex;align-items:center;justify-content:center;
-  font-size:0.9rem;font-weight:900;color:#fff;flex-shrink:0;
-}
-.testi-name{font-size:0.82rem;font-weight:700;color:var(--bg);}
-.testi-role{font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--terra);}
-.testi-dots{display:flex;gap:7px;margin-top:28px;justify-content:center;}
-.testi-dot{
-  width:7px;height:7px;background:rgba(255,255,255,0.15);
-  border-radius:50%;cursor:pointer;transition:background var(--ease);
-}
-.testi-dot.on{background:var(--terra);}
-@media(max-width:860px){
-  .testi-card{flex:0 0 calc(100% - 20px);}
-}
-@media(max-width:600px){
-  .testi-card{flex:0 0 100%;margin-right:0;}
-}
+        .nav-main .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-/* ─────────────────────────────────────
-   FAQ
-───────────────────────────────────── */
-.faq{background:var(--bg2);}
-.faq-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
-@media(max-width:860px){.faq-inner{grid-template-columns:1fr;gap:36px;}}
-.faq-items{display:flex;flex-direction:column;gap:2px;}
-.faq-item{background:var(--card);border:1px solid var(--border);}
-.faq-q{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:18px 20px;cursor:pointer;
-  font-size:0.88rem;font-weight:700;color:var(--dark);
-  gap:12px;
-}
-.faq-q:hover{color:var(--terra);}
-.faq-ico{
-  width:22px;height:22px;background:var(--bg2);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  font-size:0.9rem;font-weight:900;color:var(--terra);
-  transition:transform var(--ease),background var(--ease);
-}
-.faq-item.open .faq-ico{transform:rotate(45deg);background:var(--terra);color:#fff;}
-.faq-a{
-  max-height:0;overflow:hidden;
-  transition:max-height 0.4s ease,padding 0.4s ease;
-  font-size:0.84rem;color:var(--muted);line-height:1.75;
-}
-.faq-item.open .faq-a{max-height:300px;padding:0 20px 18px;}
-/* FAQ visual */
-.faq-visual{position:sticky;top:calc(var(--nav-h) + 24px);}
-.faq-box{
-  background:var(--dark);padding:36px;
-  position:relative;overflow:hidden;
-}
-.faq-box::before{
-  content:'';position:absolute;top:-20px;right:-20px;
-  width:100px;height:100px;background:var(--terra);opacity:0.08;
-  transform:rotate(45deg);
-}
-.faq-box-tag{
-  font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;
-  color:var(--terra);margin-bottom:14px;font-weight:700;
-}
-.faq-box-t{font-size:1.3rem;font-weight:900;color:var(--bg);line-height:1.2;margin-bottom:10px;}
-.faq-box-p{font-size:0.82rem;color:rgba(253,248,240,0.5);line-height:1.7;margin-bottom:24px;}
-.faq-wa{
-  display:flex;align-items:center;gap:10px;
-  background:var(--terra);color:#fff;
-  padding:13px 20px;font-size:0.75rem;font-weight:700;
-  letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;
-  transition:background var(--ease);
-}
-.faq-wa:hover{background:var(--terra2);}
-.faq-wa-icon{font-size:1.1rem;}
-.faq-contact-info{margin-top:18px;display:flex;flex-direction:column;gap:8px;}
-.faq-ci{display:flex;align-items:center;gap:9px;font-size:0.78rem;color:rgba(253,248,240,0.4);}
-.faq-ci-label{color:var(--terra);font-weight:700;font-size:0.65rem;letter-spacing:1px;text-transform:uppercase;min-width:56px;}
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--primary);
+        }
 
-/* ─────────────────────────────────────
-   GALLERY
-───────────────────────────────────── */
-.gallery{background:var(--bg);}
-.gallery-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  grid-auto-rows:180px;
-  gap:10px;margin-top:48px;
-}
-.gallery-grid .g-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
-.gallery-grid .g-item:nth-child(4){grid-column:span 2;}
-@media(max-width:700px){
-  .gallery-grid{grid-template-columns:repeat(2,1fr);}
-  .gallery-grid .g-item:nth-child(1){grid-column:span 2;grid-row:span 1;}
-  .gallery-grid .g-item:nth-child(4){grid-column:span 1;}
-}
-.g-item{
-  background:var(--bg2);border:1px solid var(--border);
-  overflow:hidden;cursor:pointer;position:relative;
-  display:flex;align-items:center;justify-content:center;
-  font-size:2.5rem;
-  transition:transform var(--ease);
-}
-.g-item:hover{transform:scale(1.01);}
-.g-item::after{
-  content:attr(data-label);
-  position:absolute;inset:0;
-  background:rgba(42,26,14,0.75);
-  display:flex;align-items:center;justify-content:center;
-  font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;
-  color:#fff;font-weight:700;
-  opacity:0;transition:opacity var(--ease);
-}
-.g-item:hover::after{opacity:1;}
-/* Lightbox */
-.lightbox{
-  position:fixed;inset:0;background:rgba(10,6,2,0.96);z-index:9999;
-  display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;
-}
-.lightbox.open{display:flex;}
-.lb-content{text-align:center;}
-.lb-emoji{font-size:6rem;display:block;margin-bottom:12px;}
-.lb-label{font-size:0.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--terra);}
-.lb-close{
-  position:absolute;top:24px;right:28px;
-  font-size:1.8rem;color:rgba(255,255,255,0.4);cursor:pointer;
-  transition:color var(--ease);background:none;border:none;line-height:1;
-}
-.lb-close:hover{color:#fff;}
-.lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:1.8rem;
-  background:none;border:none;color:rgba(255,255,255,0.3);cursor:pointer;transition:color var(--ease);padding:16px;}
-.lb-nav:hover{color:#fff;}
-.lb-prev{left:12px;}.lb-next{right:12px;}
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
 
-/* ─────────────────────────────────────
-   CONTACT
-───────────────────────────────────── */
-.contact{background:var(--bg2);border-top:1px solid var(--border);}
-.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
-@media(max-width:860px){.contact-inner{grid-template-columns:1fr;gap:36px;}}
-.contact-info{display:flex;flex-direction:column;gap:18px;margin-top:28px;}
-.ci-row{display:flex;align-items:flex-start;gap:14px;}
-.ci-icon{
-  width:40px;height:40px;background:var(--dark);
-  display:flex;align-items:center;justify-content:center;
-  font-size:1rem;flex-shrink:0;
-}
-.ci-label{font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:3px;}
-.ci-val{font-size:0.88rem;color:var(--dark);font-weight:600;}
-/* Contact form */
-.contact-form{background:var(--card);border:1px solid var(--border);padding:32px;}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
-@media(max-width:480px){.form-row{grid-template-columns:1fr;}}
-.form-field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
-.form-field label{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--terra);font-weight:700;}
-.form-field input,.form-field textarea,.form-field select{
-  padding:11px 14px;border:1px solid var(--border);background:var(--bg);
-  font-size:0.85rem;color:var(--dark);font-family:inherit;
-  outline:none;transition:border-color var(--ease);border-radius:0;
-}
-.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--terra);}
-.form-field textarea{resize:vertical;min-height:110px;}
-.form-submit{
-  width:100%;padding:13px;background:var(--dark);color:var(--bg);
-  border:2px solid var(--dark);font-size:0.75rem;font-weight:700;
-  letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;
-  transition:background var(--ease),color var(--ease);
-}
-.form-submit:hover{background:var(--terra);border-color:var(--terra);}
+        .logo-icon svg {
+            width: 100%;
+            height: 100%;
+        }
 
-/* ─────────────────────────────────────
-   FOOTER
-───────────────────────────────────── */
-.footer{background:var(--dark2);padding:56px 0 24px;}
-.footer-top{
-  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:40px;
-  padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.06);
-  margin-bottom:28px;
-}
-@media(max-width:860px){.footer-top{grid-template-columns:1fr 1fr;gap:28px;}}
-@media(max-width:480px){.footer-top{grid-template-columns:1fr;}}
-.footer-brand .logo-mark{background:var(--terra);}
-.footer-brand .logo-text{color:var(--bg);}
-.footer-brand .logo-sub{color:rgba(253,248,240,0.3);}
-.footer-desc{font-size:0.82rem;color:rgba(253,248,240,0.35);line-height:1.7;margin-top:16px;}
-.footer-col-title{
-  font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;
-  color:var(--terra);font-weight:700;margin-bottom:16px;
-}
-.footer-links{display:flex;flex-direction:column;gap:9px;}
-.footer-links a{
-  font-size:0.8rem;color:rgba(253,248,240,0.35);text-decoration:none;
-  transition:color var(--ease);
-}
-.footer-links a:hover{color:var(--bg);}
-.footer-bottom{
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:0.68rem;letter-spacing:1px;color:rgba(253,248,240,0.2);
-}
-.footer-bottom span{color:var(--terra);}
+        .logo-text h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 0;
+        }
 
-/* WhatsApp float */
-.wa-float{
-  position:fixed;bottom:28px;right:28px;z-index:500;
-  width:52px;height:52px;background:#25d366;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.4rem;box-shadow:0 4px 20px rgba(37,211,102,0.3);
-  text-decoration:none;transition:transform var(--ease),box-shadow var(--ease);
-}
-.wa-float:hover{transform:scale(1.1);box-shadow:0 8px 28px rgba(37,211,102,0.4);}
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin: 0;
+        }
 
-/* ══════════════════════════════════════
-   MOBILE OPTIMIZATIONS
-   Full overhaul for ≤768px and ≤480px
-══════════════════════════════════════ */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
 
-/* Hamburger → X animation */
-.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
-.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 0;
+            display: block;
+        }
 
-/* Reduce section vertical padding on all small screens */
-@media(max-width:768px){
-  :root{ --nav-h: 60px; }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
 
-  .section{ padding:56px 0; }
-  .container{ padding:0 20px; }
+        .cta-btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
 
-  /* ── Navbar ── */
-  .nav-inner{ padding:0 20px; }
-  .logo-text{ font-size:0.78rem; letter-spacing:3px; }
+        .cta-btn:hover {
+            background: var(--primary-dark);
+        }
 
-  /* ── Hero ── */
-  .hero{ min-height:auto; }
-  .hero-content{ padding:44px 20px 36px; }
-  .hero-kicker{ font-size:0.62rem; letter-spacing:2px; margin-bottom:14px; }
-  .hero-p{ font-size:0.95rem; margin-bottom:24px; }
-  .hero-btns{ flex-direction:column; align-items:flex-start; gap:12px; }
-  .btn-primary{ width:100%; text-align:center; padding:14px 20px; }
-  .btn-ghost{ padding-bottom:3px; }
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
 
-  /* Hero trust — 2x2 grid on small screens */
-  .hero-trust{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:16px;margin-top:28px;padding-top:24px;
-  }
-  .trust-div{ display:none; }
-  .trust-item{
-    background:var(--bg2);padding:14px 12px;border:1px solid var(--border);
-    text-align:center;align-items:center;
-  }
-  .trust-n{ font-size:1.4rem; }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
 
-  /* ── Stats strip ── */
-  .stats-strip{ flex-wrap:wrap; }
-  .stat-item{
-    flex:0 0 50%;
-    padding:20px 12px;
-    border-right:1px solid rgba(255,255,255,0.04);
-    border-bottom:1px solid rgba(255,255,255,0.04);
-  }
-  .stat-item:nth-child(2){ border-right:none; }
-  .stat-item:nth-child(3){ border-bottom:none; }
-  .stat-item:nth-child(4){ border-right:none; border-bottom:none; }
-  .stat-n{ font-size:1.7rem; }
-  .stat-l{ font-size:0.55rem; letter-spacing:2px; }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><circle cx="800" cy="200" r="300" fill="rgba(255,255,255,0.05)"/><circle cx="900" cy="600" r="200" fill="rgba(255,255,255,0.03)"/></svg>');
+            background-size: cover;
+        }
 
-  /* ── About ── */
-  .about-visual{ padding:24px; }
-  .about-visual::before{ display:none; }
-  .about-quote{ font-size:1rem; }
-  .about-lead{ font-size:0.95rem; }
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
 
-  /* ── Services ── */
-  .srv-head{ flex-direction:column; align-items:flex-start; margin-bottom:28px; gap:8px; }
-  .srv-card{ padding:22px 18px; }
+        .hero-content {
+            max-width: 650px;
+        }
 
-  /* ── Portfolio ── */
-  .port-filters{ gap:6px; }
-  .port-filter{ padding:8px 12px; font-size:0.62rem; }
-  .port-img{ height:150px; }
-  .port-body{ padding:14px; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
 
-  /* ── Testimonials ── */
-  .testi-card{ padding:24px 20px; }
-  .testi-text{ font-size:0.85rem; }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
 
-  /* ── FAQ ── */
-  .faq-visual{ position:static; margin-top:0; }
-  .faq-box{ padding:24px; }
-  .faq-box-t{ font-size:1.1rem; }
-  .faq-q{ font-size:0.82rem; padding:15px 16px; }
-  .faq-item.open .faq-a{ padding:0 16px 14px; }
+        .hero h1 span {
+            color: var(--accent);
+        }
 
-  /* ── Gallery ── */
-  .gallery-grid{
-    grid-template-columns:repeat(2,1fr);
-    grid-auto-rows:140px;
-    gap:8px;
-  }
-  .gallery-grid .g-item:nth-child(1){ grid-column:span 2; grid-row:span 1; }
-  .gallery-grid .g-item:nth-child(4){ grid-column:span 2; }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
 
-  /* ── Contact ── */
-  .contact-form{ padding:20px; }
-  .ci-row{ gap:10px; }
-  .ci-icon{ width:36px; height:36px; font-size:0.9rem; flex-shrink:0; }
-  .form-field input,
-  .form-field textarea,
-  .form-field select{ font-size:1rem; padding:12px 12px; } /* prevent iOS zoom */
-  .form-submit{ padding:14px; font-size:0.7rem; letter-spacing:2px; }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
 
-  /* ── Footer ── */
-  .footer{ padding:40px 0 20px; }
-  .footer-bottom{
-    flex-direction:column;gap:6px;text-align:center;
-    padding-top:4px;
-  }
+        .btn-primary, .btn-secondary {
+            padding: 14px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-  /* ── WhatsApp float — iOS safe area ── */
-  .wa-float{
-    bottom:calc(16px + env(safe-area-inset-bottom));
-    right:16px;
-    width:48px;height:48px;font-size:1.25rem;
-  }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary-dark);
+        }
 
-  /* ── Lightbox ── */
-  .lb-emoji{ font-size:4rem; }
-  .lb-nav{ font-size:1.4rem; padding:12px; }
-  .lb-close{ top:16px; right:16px; font-size:1.5rem; }
-}
+        .btn-primary:hover {
+            background: #c49b2e;
+            transform: translateY(-2px);
+        }
 
-/* Extra small — 480px and below */
-@media(max-width:480px){
-  .section{ padding:44px 0; }
-  .container{ padding:0 16px; }
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
 
-  .hero-content{ padding:36px 16px 28px; }
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
 
-  /* Stats strip → full width each on very small */
-  .stat-item{ flex:0 0 50%; }
+        /* Stats Section */
+        .stats {
+            background: var(--white);
+            padding: 50px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+        }
 
-  /* Services → single column */
-  .srv-grid{ grid-template-columns:1fr; }
-  .srv-card{ padding:20px 16px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
 
-  /* Portfolio → single column */
-  .port-grid{ grid-template-columns:1fr; }
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
 
-  /* Gallery → single column */
-  .gallery-grid{
-    grid-template-columns:1fr;
-    grid-auto-rows:160px;
-  }
-  .gallery-grid .g-item:nth-child(1),
-  .gallery-grid .g-item:nth-child(4){ grid-column:span 1; grid-row:span 1; }
+        .stat-item p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
 
-  /* Footer → always single column */
-  .footer-top{ grid-template-columns:1fr; gap:24px; }
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
 
-  /* About visual box — lighter on tiny screens */
-  .about-visual{ padding:20px; }
-  .about-quote{ font-size:0.95rem; }
-  .about-quote::before{ font-size:3rem; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
 
-  /* Contact form */
-  .contact-form{ padding:16px; }
-  .form-row{ grid-template-columns:1fr; }
+        .section-header span {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
 
-  /* Section title size */
-  .section-title{ font-size:1.6rem; }
-}
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin: 10px 0 15px;
+            color: var(--text-dark);
+        }
 
-/* Touch — improve tap targets & remove hover transforms */
-@media(hover:none){
-  .srv-card:hover,
-  .port-item:hover,
-  .g-item:hover{ transform:none; box-shadow:none; }
-  .port-item:hover .port-overlay{ transform:translateY(100%); }
-  .port-item:active .port-overlay{ transform:translateY(0); }
-  .nav-links a,.footer-links a{ padding:4px 0; }
-  .lang-btn{ padding:6px 10px; min-height:36px; }
-  .port-filter{ padding:9px 14px; min-height:38px; }
-  .faq-q{ padding:17px 16px; }
-}
-</style>
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .service-card a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Countries Section */
+        .countries {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .country-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .country-card:hover {
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .country-flag {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .country-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .country-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 15px;
+            align-items: start;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .feature-item h4 {
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .feature-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+        }
+
+        .contact-info-box {
+            background: var(--primary);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .contact-info-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: start;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .contact-item p, .contact-item a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-content,
+            .contact-grid {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Header */
+            .header-top .container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 8px;
+                font-size: 0.85rem;
+            }
+
+            .nav-main .container {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                z-index: 999;
+                opacity: 0;
+                transform: translateY(-10px);
+                transition: opacity 0.3s, transform 0.3s;
+            }
+
+            .nav-links.active {
+                display: flex;
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .cta-btn {
+                display: none;
+            }
+
+            /* Logo */
+            .logo-text h1 {
+                font-size: 1.1rem;
+            }
+
+            .logo-text p {
+                font-size: 0.7rem;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            /* Hero */
+            .hero {
+                padding: 50px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                line-height: 1.3;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+                padding: 12px 20px;
+            }
+
+            /* Stats */
+            .stats {
+                padding: 30px 0;
+                margin-top: -20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+
+            /* Sections */
+            .services,
+            .countries,
+            .about,
+            .contact {
+                padding: 50px 0;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-header p {
+                font-size: 0.95rem;
+            }
+
+            /* Services Grid */
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .service-card {
+                padding: 25px;
+            }
+
+            .service-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            /* Countries */
+            .countries-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            /* About */
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-text h3 {
+                font-size: 1.5rem;
+            }
+
+            /* Contact */
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .contact-info-box,
+            .contact-form {
+                padding: 30px 20px;
+            }
+
+            /* Footer */
+            .footer {
+                padding: 40px 0 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            /* WhatsApp Float */
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 1.8rem;
+            }
+
+            /* Container padding */
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Extra small screens */
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .stat-item {
+                padding: 15px 0;
+            }
+
+            .stat-item h3 {
+                font-size: 1.8rem;
+            }
+
+            .service-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .contact-info-box h3,
+            .footer-section h3 {
+                font-size: 1.3rem;
+            }
+
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.6rem;
+            }
+
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 6px 15px;
+            }
+
+            .lang-switch {
+                flex-wrap: wrap;
+            }
+
+            .lang-switch button {
+                padding: 4px 10px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Landscape phones */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .hero {
+                padding: 40px 0;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Tablet specific */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container {
+                max-width: 95%;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Large screens */
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1320px;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 3rem;
+            }
+        }
+    </style>
 </head>
 <body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <a href="tel:+966568891683">📞 +966 56 889 1683</a>
+                    <a href="tel:+966546485538">📞 +966 54 648 5538</a>
+                    <a href="mailto:info@harmanstrading.com">✉️ info@harmanstrading.com</a>
+                    <a href="https://instagram.com/harmanstrading" target="_blank">📷 @Harmanstrading</a>
+                </div>
+                <div class="lang-switch">
+                    <button onclick="switchLanguage('en')" class="lang-btn active" id="lang-en">EN</button>
+                    <button onclick="switchLanguage('ar')" class="lang-btn" id="lang-ar">AR</button>
+                    <button onclick="switchLanguage('bn')" class="lang-btn" id="lang-bn">বাং</button>
+                </div>
+            </div>
+        </div>
+        <nav class="nav-main">
+            <div class="container">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Shield outline -->
+                            <path d="M100 10 L160 35 L165 100 Q165 160 100 210 Q35 160 35 100 L40 35 Z" 
+                                  fill="none" stroke="#d4af37" stroke-width="3"/>
+                            
+                            <!-- Palm tree trunk -->
+                            <rect x="95" y="90" width="10" height="60" fill="#d4af37" rx="2"/>
+                            
+                            <!-- Palm leaves -->
+                            <ellipse cx="70" cy="80" rx="25" ry="8" fill="#d4af37" transform="rotate(-45 70 80)"/>
+                            <ellipse cx="130" cy="80" rx="25" ry="8" fill="#d4af37" transform="rotate(45 130 80)"/>
+                            <ellipse cx="85" cy="70" rx="22" ry="7" fill="#d4af37" transform="rotate(-30 85 70)"/>
+                            <ellipse cx="115" cy="70" rx="22" ry="7" fill="#d4af37" transform="rotate(30 115 70)"/>
+                            <ellipse cx="100" cy="65" rx="20" ry="6" fill="#d4af37"/>
+                            
+                            <!-- H letters -->
+                            <text x="85" y="125" font-family="serif" font-size="40" font-weight="bold" fill="#1a4d2e">H</text>
+                            <text x="100" y="125" font-family="serif" font-size="40" font-weight="bold" fill="#1a4d2e">H</text>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>HARMANS Trading</h1>
+                        <p>هارمانز للتجارة · KSA-BD</p>
+                    </div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#countries">Countries</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#contact" class="cta-btn">Get Started</a>
+                <button class="menu-toggle">☰</button>
+            </div>
+        </nav>
+    </header>
 
-<!-- ─── WhatsApp Float ─── -->
-<a class="wa-float" href="https://wa.me/966568891683" target="_blank" title="WhatsApp">💬</a>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">🇸🇦 Saudi Arabia · 🇧🇩 Bangladesh · Vision 2030</div>
+                <h1>Supplying <span>Skilled Manpower</span> to the Kingdom</h1>
+                <p>Premium manpower recruitment connecting Saudi Arabia and Bangladesh — specialized in construction, hospitality, facility management, logistics, healthcare, IT, and all key sectors across KSA.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">Start Recruitment →</a>
+                    <a href="https://wa.me/966568891683" class="btn-secondary">💬 WhatsApp Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- ─── Mobile Menu ─── -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#services" onclick="closeMobile()" data-en="Services" data-ar="الخدمات" data-bn="সেবাসমূহ">Services</a>
-  <a href="#portfolio" onclick="closeMobile()" data-en="Our Work" data-ar="أعمالنا" data-bn="আমাদের কাজ">Our Work</a>
-  <a href="#about" onclick="closeMobile()" data-en="About" data-ar="عننا" data-bn="আমাদের সম্পর্কে">About</a>
-  <a href="#faq" onclick="closeMobile()" data-en="FAQ" data-ar="الأسئلة" data-bn="প্রশ্নোত্তর">FAQ</a>
-  <a href="#contact" onclick="closeMobile()" data-en="Contact" data-ar="تواصل" data-bn="যোগাযোগ">Contact</a>
-  <div class="lang-btns" style="margin-top:10px;">
-    <button class="lang-btn on" onclick="setLang('en',this)">EN</button>
-    <button class="lang-btn" onclick="setLang('ar',this)">AR</button>
-    <button class="lang-btn" onclick="setLang('bn',this)">বাং</button>
-  </div>
-</div>
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>224+</h3>
+                    <p>Clients Served</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Recommended</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2</h3>
+                    <p>Nations Connected</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Support Available</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- ─── NAVBAR ─── -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="logo" href="#">
-      <div class="logo-mark">H</div>
-      <div>
-        <div class="logo-text" data-en="HARMANS" data-ar="هارمانز" data-bn="হারমান্স">HARMANS</div>
-        <div class="logo-sub" data-en="Holdings" data-ar="القابضة" data-bn="হোল্ডিংস">Holdings</div>
-      </div>
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span>What We Do</span>
+                <h2>Our Core Services</h2>
+                <p>Comprehensive solutions for manpower, business expansion, and trade facilitation between KSA and Bangladesh.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Construction & Skilled Manpower</h3>
+                    <p>Steel fixers, masons, carpenters, welders, electricians, plumbers — complete construction workforce for Vision 2030 mega-projects across Riyadh, Medina, Yanbu, and NEOM.</p>
+                    <a href="#contact">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏨</div>
+                    <h3>Hotel & Hospitality Staffing</h3>
+                    <p>Front desk, housekeeping, F&B service, kitchen staff, concierge — trained hospitality professionals for hotels, resorts, and tourism sector across the Kingdom.</p>
+                    <a href="#contact">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧹</div>
+                    <h3>Facility Management</h3>
+                    <p>Market cleaners, office cleaners, janitorial staff, maintenance workers — professionally trained facility management teams for commercial and residential properties.</p>
+                    <a href="#contact">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📦</div>
+                    <h3>Packaging Workers</h3>
+                    <p>Industrial packaging specialists for factories in Medina and Yanbu — quality control, packing line workers, warehouse staff for export-ready operations.</p>
+                    <a href="#contact">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚚</div>
+                    <h3>Supply Chain & Logistics</h3>
+                    <p>Warehouse managers, forklift operators, drivers, inventory staff — complete logistics support for Saudi businesses and industrial zones.</p>
+                    <a href="#contact">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <h3>Healthcare & Clinical Support</h3>
+                    <p>Nurses, healthcare assistants, medical support staff — trained professionals for hospitals, clinics, and healthcare facilities across KSA.</p>
+                    <a href="#contact">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>IT, Security & Retail</h3>
+                    <p>IT support staff, security personnel, retail associates, customer service — diverse service sector workforce for commercial operations.</p>
+                    <a href="#contact">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🍔</div>
+                    <h3>Food & Beverage Staffing</h3>
+                    <p>Chefs, cooks, kitchen helpers, waiters, baristas — complete F&B teams for restaurants, cafes, and food service businesses.</p>
+                    <a href="#contact">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countries -->
+    <section class="countries" id="countries">
+        <div class="container">
+            <div class="section-header">
+                <span>Our Coverage</span>
+                <h2>Countries We Serve</h2>
+                <p>Connecting talent and opportunities across the Saudi-Bangladesh corridor.</p>
+            </div>
+            <div class="countries-grid">
+                <div class="country-card">
+                    <div class="country-flag">🇸🇦</div>
+                    <h3>Saudi Arabia</h3>
+                    <p>Riyadh, Medina, Yanbu, Jeddah, Dammam — full Kingdom coverage for manpower placement and business operations.</p>
+                </div>
+                <div class="country-card">
+                    <div class="country-flag">🇧🇩</div>
+                    <h3>Bangladesh</h3>
+                    <p>Dhaka, Chittagong, Sylhet — recruitment, documentation, and BMET registration services across Bangladesh.</p>
+                </div>
+                <div class="country-card">
+                    <div class="country-flag">🌍</div>
+                    <h3>GCC Markets</h3>
+                    <p>UAE, Qatar, Bahrain — expanding services for trade facilitation and manpower across Gulf Cooperation Council nations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="section-header" style="text-align: left;">
+                        <span>About Us</span>
+                        <h2>A Bridge Between Two Growing Economies</h2>
+                    </div>
+                    <p>Harmans Holdings was established to facilitate seamless business connectivity between the Kingdom of Saudi Arabia and Bangladesh — two nations growing in tandem under Vision 2030 and global development goals.</p>
+                    <p>Our mission is not just to connect businesses — it is to build relationships rooted in integrity, trust, and shared growth across borders.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div>
+                                <h4>Trusted Network</h4>
+                                <p>Verified suppliers, partners, and industry contacts across KSA and Bangladesh</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div>
+                                <h4>End-to-End Solutions</h4>
+                                <p>Complete manpower services — from recruitment to documentation to placement</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div>
+                                <h4>Strategic Consulting</h4>
+                                <p>Expert guidance for cross-border business expansion and market entry</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Modern business illustration -->
+                        <rect width="500" height="400" fill="#f8f9fa"/>
+                        <!-- Building/office -->
+                        <rect x="100" y="150" width="120" height="180" fill="#2c5f2d" rx="5"/>
+                        <rect x="280" y="150" width="120" height="180" fill="#1a3a1b" rx="5"/>
+                        <!-- Windows -->
+                        <rect x="110" y="170" width="30" height="35" fill="#d4af37"/>
+                        <rect x="150" y="170" width="30" height="35" fill="#d4af37"/>
+                        <rect x="110" y="220" width="30" height="35" fill="#d4af37"/>
+                        <rect x="150" y="220" width="30" height="35" fill="#d4af37"/>
+                        <rect x="290" y="170" width="30" height="35" fill="#d4af37"/>
+                        <rect x="330" y="170" width="30" height="35" fill="#d4af37"/>
+                        <rect x="290" y="220" width="30" height="35" fill="#d4af37"/>
+                        <rect x="330" y="220" width="30" height="35" fill="#d4af37"/>
+                        <!-- Bridge connection -->
+                        <line x1="220" y1="240" x2="280" y2="240" stroke="#d4af37" stroke-width="6"/>
+                        <circle cx="250" cy="240" r="15" fill="#d4af37"/>
+                        <!-- People icons -->
+                        <circle cx="160" cy="120" r="12" fill="#2c5f2d"/>
+                        <rect x="150" y="135" width="20" height="15" fill="#2c5f2d" rx="2"/>
+                        <circle cx="340" cy="120" r="12" fill="#1a3a1b"/>
+                        <rect x="330" y="135" width="20" height="15" fill="#1a3a1b" rx="2"/>
+                        <!-- Flags -->
+                        <text x="110" y="140" font-size="20">🇸🇦</text>
+                        <text x="370" y="140" font-size="20">🇧🇩</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="services" style="background: var(--white);">
+        <div class="container">
+            <div class="section-header">
+                <span>Client Reviews</span>
+                <h2>What Our Clients Say</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <p style="margin-bottom: 20px; font-style: italic;">"Harmans Holdings handled our entire recruitment process with professionalism and speed. Every worker they sent was properly documented and ready to work."</p>
+                    <h4 style="color: var(--primary); margin-bottom: 5px;">Abdullah Al-Rashidi</h4>
+                    <p style="font-size: 0.9rem; margin: 0;">Construction Manager, Riyadh</p>
+                </div>
+                <div class="service-card">
+                    <p style="margin-bottom: 20px; font-style: italic;">"Their consulting team helped us navigate the complexities of Saudi business regulations. We launched within 3 months — something we thought would take a year."</p>
+                    <h4 style="color: var(--primary); margin-bottom: 5px;">Rahim Chowdhury</h4>
+                    <p style="font-size: 0.9rem; margin: 0;">CEO, Dhaka Export Co.</p>
+                </div>
+                <div class="service-card">
+                    <p style="margin-bottom: 20px; font-style: italic;">"100% recommended. They are the most honest and reliable business partner we've found for cross-border operations between KSA and Bangladesh."</p>
+                    <h4 style="color: var(--primary); margin-bottom: 5px;">Mohammad Hossain</h4>
+                    <p style="font-size: 0.9rem; margin: 0;">Trader, Chittagong & Yanbu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="services" style="background: var(--bg-light);">
+        <div class="container">
+            <div class="section-header">
+                <span>Common Questions</span>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="service-card">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 10px;">How long does the manpower recruitment process take?</h3>
+                    <p>Typically 4–8 weeks from initial request to deployment — depending on the category of workers, documentation requirements, and client approvals. We manage every step from selection to arrival.</p>
+                </div>
+                <div class="service-card">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 10px;">What documentation do you handle for recruited workers?</h3>
+                    <p>We handle everything: medical clearance, police verification, passport processing, BMET registration, visa stamping, and Saudi Aramco/GOSI registration where applicable.</p>
+                </div>
+                <div class="service-card">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 10px;">Do you work with businesses outside of Bangladesh and KSA?</h3>
+                    <p>Our primary corridor is BD–KSA, but we have established networks and experience facilitating trade and manpower services for other GCC markets including UAE and Qatar.</p>
+                </div>
+                <div class="service-card">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 10px;">How can I contact Harmans Holdings?</h3>
+                    <p>You can reach us via WhatsApp (+966 56 889 1683), email (info@harmanstrading.com), or by filling out the contact form below. We respond to all inquiries within 24 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span>Get in Touch</span>
+                <h2>Let's Start a Conversation</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-box">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Phone Numbers</h4>
+                            <a href="tel:+966568891683">+966 56 889 1683</a><br>
+                            <a href="tel:+966546485538">+966 54 648 5538</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <a href="mailto:info@harmanstrading.com">info@harmanstrading.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Based In</h4>
+                            <p>Medina · Yanbu, Saudi Arabia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div>
+                            <h4>Online</h4>
+                            <a href="https://www.harmanstrading.com" target="_blank">www.harmanstrading.com</a><br>
+                            <a href="https://instagram.com/harmanstrading" target="_blank">@Harmanstrading</a>
+                        </div>
+                    </div>
+                    <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+                        <h4 style="margin-bottom: 15px;">Quick Connect</h4>
+                        <a href="https://wa.me/966568891683" style="background: #25D366; padding: 12px 25px; border-radius: 5px; display: inline-block; font-weight: 600; margin-right: 10px;">
+                            💬 WhatsApp
+                        </a>
+                        <a href="https://instagram.com/harmanstrading" target="_blank" style="background: #E4405F; padding: 12px 25px; border-radius: 5px; display: inline-block; font-weight: 600;">
+                            📷 Instagram
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone / WhatsApp *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Required</label>
+                            <select id="service" name="service">
+                                <option>Construction & Skilled Workers</option>
+                                <option>Hotel & Hospitality Staffing</option>
+                                <option>Facility Management</option>
+                                <option>Packaging Workers</option>
+                                <option>Supply Chain & Logistics</option>
+                                <option>Healthcare & Clinical Support</option>
+                                <option>IT, Security & Retail</option>
+                                <option>Food & Beverage Staffing</option>
+                                <option>General Enquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message →</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>HARMANS Trading</h3>
+                    <p style="margin-bottom: 10px;">هارمانز للتجارة</p>
+                    <p>A trusted manpower recruitment partner between Saudi Arabia and Bangladesh — serving construction, hospitality, facility management, and all key sectors across the Kingdom.</p>
+                    <p style="margin-top: 20px;">🇸🇦 Saudi Arabia · 🇧🇩 Bangladesh</p>
+                    <div style="margin-top: 15px; display: flex; gap: 10px;">
+                        <a href="https://instagram.com/harmanstrading" target="_blank" style="background: rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 5px; display: inline-block;">📷 Instagram</a>
+                        <a href="https://wa.me/966568891683" style="background: rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 5px; display: inline-block;">💬 WhatsApp</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <a href="#services">Construction Workers</a>
+                    <a href="#services">Hotel & Hospitality</a>
+                    <a href="#services">Facility Management</a>
+                    <a href="#services">Packaging Workers</a>
+                    <a href="#services">Healthcare Staff</a>
+                    <a href="#services">Food & Beverage</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <a href="#about">About Us</a>
+                    <a href="#countries">Coverage</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#">FAQ</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <a href="tel:+966568891683">+966 56 889 1683</a>
+                    <a href="tel:+966546485538">+966 54 648 5538</a>
+                    <a href="mailto:info@harmanstrading.com">info@harmanstrading.com</a>
+                    <a href="https://www.harmanstrading.com">www.harmanstrading.com</a>
+                    <a href="https://wa.me/966568891683">WhatsApp Us 💬</a>
+                    <p style="margin-top: 15px;">Medina · Yanbu, KSA</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Harmans Trading (هارمانز للتجارة). All rights reserved. | Built by <a href="#" style="color: var(--gold);">Galaxa Tech</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/966568891683" class="whatsapp-float" target="_blank" rel="noopener">
+        💬
     </a>
-    <div class="nav-links">
-      <a href="#services" data-en="Services" data-ar="الخدمات" data-bn="সেবা">Services</a>
-      <a href="#portfolio" data-en="Our Work" data-ar="أعمالنا" data-bn="কাজ">Our Work</a>
-      <a href="#about" data-en="About" data-ar="عننا" data-bn="আমরা">About</a>
-      <a href="#faq" data-en="FAQ" data-ar="الأسئلة" data-bn="প্রশ্নোত্তর">FAQ</a>
-      <a href="#contact" data-en="Contact" data-ar="تواصل" data-bn="যোগাযোগ">Contact</a>
-    </div>
-    <div class="nav-right">
-      <div class="lang-btns">
-        <button class="lang-btn on" onclick="setLang('en',this)">EN</button>
-        <button class="lang-btn" onclick="setLang('ar',this)">AR</button>
-        <button class="lang-btn" onclick="setLang('bn',this)">বাং</button>
-      </div>
-      <a class="cta-nav" href="#contact" data-en="Get in Touch" data-ar="تواصل معنا" data-bn="যোগাযোগ করুন">Get in Touch</a>
-    </div>
-    <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
 
-<!-- ─── HERO ─── -->
-<section class="hero" id="home">
-  <div class="hero-main">
-    <div class="hero-content reveal">
-      <div class="hero-kicker" data-en="Saudi Arabia · Bangladesh · Vision 2030" data-ar="المملكة العربية السعودية · بنغلاديش · رؤية ٢٠٣٠" data-bn="সৌদি আরব · বাংলাদেশ · ভিশন ২০৩০">Saudi Arabia · Bangladesh · Vision 2030</div>
-      <h1 class="hero-h">
-        <span data-en="Building <em>Bridges,</em><br>Delivering Trust." data-ar="بناء <em>الجسور،</em><br>تسليم الثقة." data-bn="সেতু <em>গড়ছি,</em><br>বিশ্বাস পৌঁছে দিচ্ছি।">Building <em>Bridges,</em><br>Delivering Trust.</span>
-      </h1>
-      <p class="hero-p" data-en="A premium business organization connecting Saudi Arabia and Bangladesh — specialized in manpower recruitment, business consulting, packaging, and logistics solutions." data-ar="منظمة أعمال متميزة تربط المملكة العربية السعودية ببنغلاديش — متخصصة في استقدام العمالة والاستشارات التجارية والتغليف والخدمات اللوجستية." data-bn="সৌদি আরব ও বাংলাদেশকে সংযুক্ত করে একটি প্রিমিয়াম ব্যবসায়িক প্রতিষ্ঠান — জনশক্তি, পরামর্শ, প্যাকেজিং ও লজিস্টিক্সে বিশেষজ্ঞ।">A premium business organization connecting Saudi Arabia and Bangladesh — specialized in manpower recruitment, business consulting, packaging, and logistics solutions.</p>
-      <div class="hero-btns">
-        <a class="btn-primary" href="#contact" data-en="Start a Conversation →" data-ar="ابدأ محادثة ←" data-bn="কথা বলুন আমাদের সাথে →">Start a Conversation →</a>
-        <a class="btn-ghost" href="#services" data-en="Our Services" data-ar="خدماتنا" data-bn="আমাদের সেবা">Our Services</a>
-      </div>
-      <div class="hero-trust">
-        <div class="trust-item"><div class="trust-n">224+</div><div class="trust-l" data-en="Clients Served" data-ar="عملاء" data-bn="ক্লায়েন্ট">Clients Served</div></div>
-        <div class="trust-div"></div>
-        <div class="trust-item"><div class="trust-n">100%</div><div class="trust-l" data-en="Recommended" data-ar="موصى به" data-bn="সন্তুষ্টি">Recommended</div></div>
-        <div class="trust-div"></div>
-        <div class="trust-item"><div class="trust-n">2</div><div class="trust-l" data-en="Nations" data-ar="دولتان" data-bn="দেশ">Nations</div></div>
-        <div class="trust-div"></div>
-        <div class="trust-item"><div class="trust-n">24/7</div><div class="trust-l" data-en="Support" data-ar="دعم" data-bn="সহায়তা">Support</div></div>
-      </div>
-    </div>
-    <div class="hero-visual reveal">
-      <div class="geo-container">
-        <div class="geo-ring geo-r1"></div>
-        <div class="geo-ring geo-r2"></div>
-        <div class="geo-ring geo-r3"></div>
-        <div class="geo-ring geo-r4"></div>
-        <div class="geo-ring geo-r5"></div>
-        <div class="geo-core"></div>
-      </div>
-      <div class="hero-flags">
-        <div class="flag-tag">🇸🇦 <span data-en="Saudi Arabia" data-ar="المملكة" data-bn="সৌদি আরব">Saudi Arabia</span></div>
-        <div class="flag-tag">🇧🇩 <span data-en="Bangladesh" data-ar="بنغلاديش" data-bn="বাংলাদেশ">Bangladesh</span></div>
-      </div>
-    </div>
-  </div>
-  <!-- Stats strip -->
-  <div class="stats-strip">
-    <div class="stat-item reveal"><div class="stat-n">224<span>+</span></div><div class="stat-l" data-en="Clients Served" data-ar="عملاء" data-bn="ক্লায়েন্ট">Clients Served</div></div>
-    <div class="stat-item reveal"><div class="stat-n">100<span>%</span></div><div class="stat-l" data-en="Satisfaction Rate" data-ar="معدل الرضا" data-bn="সন্তুষ্টি হার">Satisfaction Rate</div></div>
-    <div class="stat-item reveal"><div class="stat-n">2<span>+</span></div><div class="stat-l" data-en="Countries" data-ar="دول" data-bn="দেশ">Countries</div></div>
-    <div class="stat-item reveal"><div class="stat-n">24<span>/7</span></div><div class="stat-l" data-en="Available" data-ar="متاح" data-bn="সহায়তা">Available</div></div>
-  </div>
-</section>
+    <script>
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            
+            // Create WhatsApp message
+            const whatsappMessage = `*New Contact Form Submission*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Email:* ${email}%0A*Service:* ${service}%0A*Message:* ${message}`;
+            
+            // Open WhatsApp
+            window.open(`https://wa.me/966568891683?text=${whatsappMessage}`, '_blank');
+            
+            // Reset form
+            this.reset();
+            alert('Redirecting to WhatsApp... Your message will be sent there!');
+        });
 
-<!-- ─── ABOUT ─── -->
-<section class="about section" id="about">
-  <div class="container">
-    <div class="about-inner">
-      <div class="about-text reveal">
-        <div class="section-tag" data-en="About Us" data-ar="عننا" data-bn="আমাদের সম্পর্কে">About Us</div>
-        <h2 class="section-title" data-en="A Bridge Between Two <em>Growing Economies</em>" data-ar="جسر بين <em>اقتصادين</em> متناميين" data-bn="দুটি <em>ক্রমবর্ধমান</em> অর্থনীতির সেতু">A Bridge Between Two <em>Growing Economies</em></h2>
-        <p class="about-lead" data-en="Harmans Holdings was established to facilitate seamless business connectivity between the Kingdom of Saudi Arabia and Bangladesh — two nations growing in tandem under Vision 2030 and global development goals." data-ar="تأسست هارمانز القابضة لتسهيل الاتصال التجاري السلس بين المملكة العربية السعودية وبنغلاديش." data-bn="হারমান্স হোল্ডিংস প্রতিষ্ঠিত হয়েছে সৌদি আরব ও বাংলাদেশের মধ্যে নির্বিঘ্নে ব্যবসায়িক সংযোগ স্থাপনের লক্ষ্যে।">Harmans Holdings was established to facilitate seamless business connectivity between the Kingdom of Saudi Arabia and Bangladesh — two nations growing in tandem under Vision 2030 and global development goals.</p>
-        <div class="about-points">
-          <div class="apoint"><div class="apoint-dot"></div><p class="apoint-text" data-en="<strong>Trusted network</strong> of verified suppliers, partners, and industry contacts across KSA and Bangladesh." data-ar="<strong>شبكة موثوقة</strong> من الموردين والشركاء في المملكة وبنغلاديش." data-bn="<strong>বিশ্বস্ত নেটওয়ার্ক</strong> — KSA ও বাংলাদেশে যাচাইকৃত সরবরাহকারী ও অংশীদার।"><strong>Trusted network</strong> of verified suppliers, partners, and industry contacts across KSA and Bangladesh.</p></div>
-          <div class="apoint"><div class="apoint-dot"></div><p class="apoint-text" data-en="<strong>End-to-end manpower solutions</strong> — recruitment, documentation, and placement across the Kingdom." data-ar="<strong>حلول شاملة للقوى العاملة</strong> — التوظيف والتوثيق والتوظيف." data-bn="<strong>সম্পূর্ণ জনশক্তি সমাধান</strong> — নিয়োগ, ডকুমেন্টেশন এবং প্লেসমেন্ট।"><strong>End-to-end manpower solutions</strong> — recruitment, documentation, and placement across the Kingdom.</p></div>
-          <div class="apoint"><div class="apoint-dot"></div><p class="apoint-text" data-en="<strong>Strategic consulting</strong> for businesses expanding across the Saudi-Bangladesh corridor." data-ar="<strong>استشارات استراتيجية</strong> للشركات الراغبة في التوسع." data-bn="<strong>কৌশলগত পরামর্শ</strong> — সৌদি-বাংলাদেশ করিডোরে ব্যবসা সম্প্রসারণে।"><strong>Strategic consulting</strong> for businesses expanding across the Saudi-Bangladesh corridor.</p></div>
-        </div>
-      </div>
-      <div class="about-visual reveal">
-        <div class="about-quote" data-en="Our mission is not just to connect businesses — it is to build relationships rooted in integrity, trust, and shared growth across borders." data-ar="مهمتنا ليست فقط ربط الأعمال — بل بناء علاقات متجذرة في النزاهة والثقة." data-bn="আমাদের লক্ষ্য শুধু ব্যবসা সংযুক্ত করা নয় — বরং সীমানা পেরিয়ে সততা ও বিশ্বাসে শিকড় গড়ে তোলা।">Our mission is not just to connect businesses — it is to build relationships rooted in integrity, trust, and shared growth across borders.</div>
-        <div class="about-sig">
-          <div class="about-sig-mark">H</div>
-          <div>
-            <div class="about-sig-name" data-en="Harmans Holdings" data-ar="هارمانز القابضة" data-bn="হারমান্স হোল্ডিংস">Harmans Holdings</div>
-            <div class="about-sig-title" data-en="KSA · Bangladesh · Est. 2020" data-ar="المملكة · بنغلاديش" data-bn="KSA · বাংলাদেশ">KSA · Bangladesh · Est. 2020</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
 
-<!-- ─── SERVICES ─── -->
-<section class="services section" id="services">
-  <div class="container">
-    <div class="srv-head">
-      <div>
-        <div class="section-tag" data-en="What We Do" data-ar="ما نفعله" data-bn="আমরা যা করি">What We Do</div>
-        <h2 class="section-title" data-en="Our Core <em>Services</em>" data-ar="خدماتنا <em>الأساسية</em>" data-bn="আমাদের মূল <em>সেবাসমূহ</em>">Our Core <em>Services</em></h2>
-      </div>
-      <a class="srv-all" href="#contact" data-en="Enquire Now →" data-ar="استفسر الآن ←" data-bn="এখনই জিজ্ঞেস করুন →">Enquire Now →</a>
-    </div>
-    <div class="srv-grid">
-      <div class="srv-card reveal">
-        <div class="srv-icon">👷</div>
-        <div class="srv-num">01</div>
-        <h3 class="srv-title" data-en="Manpower Recruitment" data-ar="استقدام العمالة" data-bn="জনশক্তি নিয়োগ">Manpower Recruitment</h3>
-        <p class="srv-desc" data-en="Skilled, semi-skilled, and unskilled worker placement across all sectors in the Kingdom of Saudi Arabia." data-ar="توظيف العمال في جميع قطاعات المملكة العربية السعودية." data-bn="সৌদি আরবের সকল খাতে দক্ষ, আধা-দক্ষ ও অদক্ষ কর্মী নিয়োগ।">Skilled, semi-skilled, and unskilled worker placement across all sectors in the Kingdom of Saudi Arabia.</p>
-        <div class="srv-arrow" data-en="Learn more →" data-ar="اعرف أكثر ←" data-bn="আরও জানুন →">Learn more →</div>
-      </div>
-      <div class="srv-card reveal">
-        <div class="srv-icon">🤝</div>
-        <div class="srv-num">02</div>
-        <h3 class="srv-title" data-en="Business Consulting" data-ar="الاستشارات التجارية" data-bn="ব্যবসায়িক পরামর্শ">Business Consulting</h3>
-        <p class="srv-desc" data-en="Strategic guidance for businesses looking to expand between Bangladesh and Saudi Arabia — licensing, partnerships, and market entry." data-ar="إرشاد استراتيجي للشركات الراغبة في التوسع بين بنغلاديش والمملكة." data-bn="বাংলাদেশ ও সৌদি আরবের মধ্যে সম্প্রসারণে কৌশলগত নির্দেশনা।">Strategic guidance for businesses looking to expand between Bangladesh and Saudi Arabia — licensing, partnerships, and market entry.</p>
-        <div class="srv-arrow" data-en="Learn more →" data-ar="اعرف أكثر ←" data-bn="আরও জানুন →">Learn more →</div>
-      </div>
-      <div class="srv-card reveal">
-        <div class="srv-icon">📦</div>
-        <div class="srv-num">03</div>
-        <h3 class="srv-title" data-en="Packaging Solutions" data-ar="حلول التغليف" data-bn="প্যাকেজিং সমাধান">Packaging Solutions</h3>
-        <p class="srv-desc" data-en="Industrial and commercial packaging services based in Medina and Yanbu — quality assured for regional and export markets." data-ar="خدمات التغليف الصناعي والتجاري في المدينة المنورة وينبع." data-bn="মদিনা ও ইয়ানবুতে শিল্প ও বাণিজ্যিক প্যাকেজিং সেবা।">Industrial and commercial packaging services based in Medina and Yanbu — quality assured for regional and export markets.</p>
-        <div class="srv-arrow" data-en="Learn more →" data-ar="اعرف أكثر ←" data-bn="আরও জানুন →">Learn more →</div>
-      </div>
-      <div class="srv-card reveal">
-        <div class="srv-icon">🚚</div>
-        <div class="srv-num">04</div>
-        <h3 class="srv-title" data-en="Logistics & Trade" data-ar="اللوجستيات والتجارة" data-bn="লজিস্টিক্স ও ট্রেড">Logistics & Trade</h3>
-        <p class="srv-desc" data-en="End-to-end supply chain management, import-export facilitation, and trade documentation between KSA and Bangladesh." data-ar="إدارة سلسلة التوريد وتسهيل الاستيراد والتصدير." data-bn="সম্পূর্ণ সাপ্লাই চেইন ম্যানেজমেন্ট এবং আমদানি-রপ্তানি সহায়তা।">End-to-end supply chain management, import-export facilitation, and trade documentation between KSA and Bangladesh.</p>
-        <div class="srv-arrow" data-en="Learn more →" data-ar="اعرف أكثر ←" data-bn="আরও জানুন →">Learn more →</div>
-      </div>
-    </div>
-  </div>
-</section>
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                // Change icon
+                this.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+            });
 
-<!-- ─── PORTFOLIO ─── -->
-<section class="portfolio section" id="portfolio">
-  <div class="container">
-    <div class="section-tag" data-en="Our Work" data-ar="أعمالنا" data-bn="আমাদের কাজ">Our Work</div>
-    <h2 class="section-title" style="margin-bottom:32px;" data-en="Projects &amp; <em>Partnerships</em>" data-ar="مشاريع و<em>شراكات</em>" data-bn="প্রজেক্ট ও <em>অংশীদারিত্ব</em>">Projects &amp; <em>Partnerships</em></h2>
-    <div class="port-filters">
-      <button class="port-filter on" onclick="filterPort(this,'all')" data-en="All" data-ar="الكل" data-bn="সব">All</button>
-      <button class="port-filter" onclick="filterPort(this,'manpower')" data-en="Manpower" data-ar="عمالة" data-bn="জনশক্তি">Manpower</button>
-      <button class="port-filter" onclick="filterPort(this,'consulting')" data-en="Consulting" data-ar="استشارات" data-bn="পরামর্শ">Consulting</button>
-      <button class="port-filter" onclick="filterPort(this,'logistics')" data-en="Logistics" data-ar="لوجستيات" data-bn="লজিস্টিক্স">Logistics</button>
-    </div>
-    <div class="port-grid" id="portGrid">
-      <div class="port-item reveal" data-cat="manpower">
-        <div class="port-img">👷<div class="port-overlay" data-en="View Project →" data-ar="عرض المشروع ←" data-bn="দেখুন →">View Project →</div></div>
-        <div class="port-body">
-          <div class="port-cat" data-en="Manpower" data-ar="عمالة" data-bn="জনশক্তি">Manpower</div>
-          <div class="port-title" data-en="Industrial Workforce Placement — Riyadh" data-ar="توظيف القوى العاملة الصناعية — الرياض" data-bn="শিল্প কর্মী নিয়োগ — রিয়াদ">Industrial Workforce Placement — Riyadh</div>
-          <div class="port-desc" data-en="Placed 50+ skilled Bangladeshi workers in a major Riyadh construction firm." data-ar="توظيف 50+ عامل في شركة إنشاءات كبرى." data-bn="রিয়াদের একটি বড় নির্মাণ প্রতিষ্ঠানে ৫০+ দক্ষ কর্মী নিয়োগ।">Placed 50+ skilled Bangladeshi workers in a major Riyadh construction firm.</div>
-        </div>
-      </div>
-      <div class="port-item reveal" data-cat="consulting">
-        <div class="port-img">🤝<div class="port-overlay" data-en="View Project →" data-ar="عرض المشروع ←" data-bn="দেখুন →">View Project →</div></div>
-        <div class="port-body">
-          <div class="port-cat" data-en="Consulting" data-ar="استشارات" data-bn="পরামর্শ">Consulting</div>
-          <div class="port-title" data-en="BD–KSA Trade License Expansion" data-ar="توسيع الترخيص التجاري بين البلدين" data-bn="BD–KSA ট্রেড লাইসেন্স সম্প্রসারণ">BD–KSA Trade License Expansion</div>
-          <div class="port-desc" data-en="Guided a Dhaka-based textile exporter through Saudi market entry and licensing." data-ar="إرشاد مصدر نسيج في الدخول إلى السوق السعودي." data-bn="ঢাকার একটি টেক্সটাইল রপ্তানিকারককে সৌদি বাজারে প্রবেশে সহায়তা।">Guided a Dhaka-based textile exporter through Saudi market entry and licensing.</div>
-        </div>
-      </div>
-      <div class="port-item reveal" data-cat="logistics">
-        <div class="port-img">📦<div class="port-overlay" data-en="View Project →" data-ar="عرض المشروع ←" data-bn="দেখুন →">View Project →</div></div>
-        <div class="port-body">
-          <div class="port-cat" data-en="Logistics" data-ar="لوجستيات" data-bn="লজিস্টিক্স">Logistics</div>
-          <div class="port-title" data-en="Medina Packaging Operation Setup" data-ar="إعداد عملية التغليف في المدينة" data-bn="মদিনা প্যাকেজিং অপারেশন সেটআপ">Medina Packaging Operation Setup</div>
-          <div class="port-desc" data-en="Established a full packaging and distribution unit serving Medina's commercial sector." data-ar="إنشاء وحدة تغليف وتوزيع متكاملة في المدينة المنورة." data-bn="মদিনার বাণিজ্যিক খাতে সেবাদানকারী প্যাকেজিং ইউনিট স্থাপন।">Established a full packaging and distribution unit serving Medina's commercial sector.</div>
-        </div>
-      </div>
-      <div class="port-item reveal" data-cat="manpower">
-        <div class="port-img">🏗️<div class="port-overlay" data-en="View Project →" data-ar="عرض المشروع ←" data-bn="দেখুন →">View Project →</div></div>
-        <div class="port-body">
-          <div class="port-cat" data-en="Manpower" data-ar="عمالة" data-bn="জনশক্তি">Manpower</div>
-          <div class="port-title" data-en="Yanbu Infrastructure Crew" data-ar="فريق البنية التحتية في ينبع" data-bn="ইয়ানবু অবকাঠামো দল">Yanbu Infrastructure Crew</div>
-          <div class="port-desc" data-en="Recruited and deployed specialized engineering support teams for Yanbu industrial zone." data-ar="تجنيد ونشر فرق دعم هندسية متخصصة لمنطقة ينبع الصناعية." data-bn="ইয়ানবু শিল্প অঞ্চলে বিশেষায়িত ইঞ্জিনিয়ারিং দল নিয়োগ।">Recruited and deployed specialized engineering support teams for Yanbu industrial zone.</div>
-        </div>
-      </div>
-      <div class="port-item reveal" data-cat="consulting">
-        <div class="port-img">📊<div class="port-overlay" data-en="View Project →" data-ar="عرض المشروع ←" data-bn="দেখুন →">View Project →</div></div>
-        <div class="port-body">
-          <div class="port-cat" data-en="Consulting" data-ar="استشارات" data-bn="পরামর্শ">Consulting</div>
-          <div class="port-title" data-en="SME Partnership Facilitation" data-ar="تسهيل شراكات المشاريع الصغيرة" data-bn="ক্ষুদ্র উদ্যোক্তা অংশীদারিত্ব">SME Partnership Facilitation</div>
-          <div class="port-desc" data-en="Connected 12 Bangladeshi SMEs with Saudi counterparts for joint business opportunities." data-ar="ربط 12 مشروعًا بنغلاديشيًا بنظرائهم السعوديين." data-bn="১২টি বাংলাদেশী SME-কে সৌদি সমকক্ষদের সাথে সংযুক্ত করা।">Connected 12 Bangladeshi SMEs with Saudi counterparts for joint business opportunities.</div>
-        </div>
-      </div>
-      <div class="port-item reveal" data-cat="logistics">
-        <div class="port-img">🚢<div class="port-overlay" data-en="View Project →" data-ar="عرض المشروع ←" data-bn="দেখুন →">View Project →</div></div>
-        <div class="port-body">
-          <div class="port-cat" data-en="Logistics" data-ar="لوجستيات" data-bn="লজিস্টিক্স">Logistics</div>
-          <div class="port-title" data-en="BD–KSA Import-Export Facilitation" data-ar="تسهيل الاستيراد والتصدير" data-bn="BD–KSA আমদানি-রপ্তানি সহায়তা">BD–KSA Import-Export Facilitation</div>
-          <div class="port-desc" data-en="Managed end-to-end documentation and customs clearance for multiple bilateral trade shipments." data-ar="إدارة التوثيق وتخليص الجمارك للشحنات التجارية الثنائية." data-bn="দ্বিপাক্ষিক বাণিজ্যিক চালানের জন্য সম্পূর্ণ ডকুমেন্টেশন ও কাস্টমস ক্লিয়ারেন্স।">Managed end-to-end documentation and customs clearance for multiple bilateral trade shipments.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+            // Close menu when clicking a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                    menuToggle.textContent = '☰';
+                });
+            });
 
-<!-- ─── TESTIMONIALS ─── -->
-<section class="testimonials" id="testimonials">
-  <div class="container">
-    <div class="section-tag" data-en="Client Reviews" data-ar="آراء العملاء" data-bn="ক্লায়েন্ট রিভিউ">Client Reviews</div>
-    <h2 class="section-title" data-en="What Our Clients <em>Say</em>" data-ar="ما يقوله <em>عملاؤنا</em>" data-bn="ক্লায়েন্টরা <em>যা বলেন</em>">What Our Clients <em>Say</em></h2>
-    <div class="testi-slider">
-      <div class="testi-track" id="testiTrack">
-        <div class="testi-card">
-          <div class="testi-text" data-en="Harmans Holdings handled our entire recruitment process with professionalism and speed. Every worker they sent was properly documented and ready to work." data-ar="أدارت هارمانز هولدينغز عملية التوظيف بالكامل باحترافية وسرعة." data-bn="হারমান্স হোল্ডিংস আমাদের সম্পূর্ণ নিয়োগ প্রক্রিয়া পেশাদারিত্ব ও দ্রুততার সাথে সামলেছে।">Harmans Holdings handled our entire recruitment process with professionalism and speed. Every worker they sent was properly documented and ready to work.</div>
-          <div class="testi-author">
-            <div class="testi-avatar">A</div>
-            <div><div class="testi-name">Abdullah Al-Rashidi</div><div class="testi-role" data-en="Construction Manager, Riyadh" data-ar="مدير الإنشاءات، الرياض" data-bn="নির্মাণ ব্যবস্থাপক, রিয়াদ">Construction Manager, Riyadh</div></div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-text" data-en="Their consulting team helped us navigate the complexities of Saudi business regulations. We launched our operations there within 3 months — something we thought would take a year." data-ar="ساعدنا فريق الاستشارات في التعامل مع تعقيدات الأنظمة التجارية السعودية." data-bn="তাদের পরামর্শ দল সৌদি ব্যবসায়িক বিধিমালার জটিলতায় নেভিগেট করতে সাহায্য করেছে।">Their consulting team helped us navigate the complexities of Saudi business regulations. We launched our operations there within 3 months — something we thought would take a year.</div>
-          <div class="testi-author">
-            <div class="testi-avatar">R</div>
-            <div><div class="testi-name">Rahim Chowdhury</div><div class="testi-role" data-en="CEO, Dhaka Export Co." data-ar="الرئيس التنفيذي، دكا للتصدير" data-bn="সিইও, ঢাকা এক্সপোর্ট কো.">CEO, Dhaka Export Co.</div></div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-text" data-en="The packaging quality and delivery speed from their Medina facility exceeded our expectations. We've now been working with them for over two years." data-ar="تجاوزت جودة التغليف وسرعة التسليم من منشأتهم في المدينة توقعاتنا." data-bn="তাদের মদিনা কেন্দ্র থেকে প্যাকেজিং মান ও ডেলিভারির গতি আমাদের প্রত্যাশা ছাড়িয়ে গেছে।">The packaging quality and delivery speed from their Medina facility exceeded our expectations. We've now been working with them for over two years.</div>
-          <div class="testi-author">
-            <div class="testi-avatar">K</div>
-            <div><div class="testi-name">Khalid Al-Shammari</div><div class="testi-role" data-en="Operations Director, Medina" data-ar="مدير العمليات، المدينة" data-bn="অপারেশন ডিরেক্টর, মদিনা">Operations Director, Medina</div></div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-text" data-en="100% recommended. They are the most honest and reliable business partner we've found for cross-border operations between KSA and Bangladesh." data-ar="موصى به 100%. إنهم الشريك التجاري الأكثر صدقًا وموثوقية بين المملكة وبنغلاديش." data-bn="১০০% সুপারিশযোগ্য। KSA ও বাংলাদেশের মধ্যে সীমান্ত-পেরানো কাজে আমরা যা পেয়েছি।">100% recommended. They are the most honest and reliable business partner we've found for cross-border operations between KSA and Bangladesh.</div>
-          <div class="testi-author">
-            <div class="testi-avatar">M</div>
-            <div><div class="testi-name">Mohammad Hossain</div><div class="testi-role" data-en="Trader, Chittagong & Yanbu" data-ar="تاجر، شيتاغونغ ويانبع" data-bn="ব্যবসায়ী, চট্টগ্রাম ও ইয়ানবু">Trader, Chittagong & Yanbu</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-dots" id="testiDots"></div>
-  </div>
-</section>
+            // Close menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.nav-main')) {
+                    navLinks.classList.remove('active');
+                    menuToggle.textContent = '☰';
+                }
+            });
+        }
 
-<!-- ─── FAQ ─── -->
-<section class="faq section" id="faq">
-  <div class="container">
-    <div class="faq-inner">
-      <div>
-        <div class="section-tag" data-en="Common Questions" data-ar="الأسئلة الشائعة" data-bn="সাধারণ প্রশ্ন">Common Questions</div>
-        <h2 class="section-title" style="margin-bottom:32px;" data-en="Frequently <em>Asked</em>" data-ar="الأسئلة <em>المتكررة</em>" data-bn="প্রায়শই <em>জিজ্ঞাসিত</em>">Frequently <em>Asked</em></h2>
-        <div class="faq-items">
-          <div class="faq-item open">
-            <div class="faq-q" onclick="toggleFaq(this)">
-              <span data-en="How long does the manpower recruitment process take?" data-ar="كم يستغرق استقدام العمالة؟" data-bn="জনশক্তি নিয়োগ প্রক্রিয়া কতদিন লাগে?">How long does the manpower recruitment process take?</span>
-              <div class="faq-ico">+</div>
-            </div>
-            <div class="faq-a" data-en="Typically 4–8 weeks from initial request to deployment — depending on the category of workers, documentation requirements, and client approvals. We manage every step from selection to arrival." data-ar="عادةً 4-8 أسابيع من الطلب الأولي حتى النشر، اعتمادًا على فئة العمال ومتطلبات التوثيق." data-bn="সাধারণত প্রাথমিক অনুরোধ থেকে মোতায়েন পর্যন্ত ৪–৮ সপ্তাহ — কর্মীর ধরন, ডকুমেন্টেশন ও অনুমোদনের উপর নির্ভর করে।">Typically 4–8 weeks from initial request to deployment — depending on the category of workers, documentation requirements, and client approvals. We manage every step from selection to arrival.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q" onclick="toggleFaq(this)">
-              <span data-en="Do you work with businesses outside of Bangladesh and KSA?" data-ar="هل تعملون مع شركات خارج بنغلاديش والمملكة؟" data-bn="বাংলাদেশ ও KSA-র বাইরের ব্যবসার সাথেও কাজ করেন?">Do you work with businesses outside of Bangladesh and KSA?</span>
-              <div class="faq-ico">+</div>
-            </div>
-            <div class="faq-a" data-en="Our primary corridor is BD–KSA, but we have established networks and experience facilitating trade and manpower services for other GCC markets including UAE and Qatar." data-ar="ممرنا الرئيسي هو بنغلاديش–المملكة، لكننا نمتلك شبكات في أسواق دول الخليج الأخرى." data-bn="আমাদের মূল করিডোর BD–KSA, তবে UAE ও কাতার সহ অন্যান্য GCC বাজারেও আমাদের নেটওয়ার্ক আছে।">Our primary corridor is BD–KSA, but we have established networks and experience facilitating trade and manpower services for other GCC markets including UAE and Qatar.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q" onclick="toggleFaq(this)">
-              <span data-en="What documentation do you handle for recruited workers?" data-ar="ما هي المستندات التي تتولونها للعمال المجندين؟" data-bn="নিয়োগকৃত কর্মীদের জন্য কী ডকুমেন্টেশন করেন?">What documentation do you handle for recruited workers?</span>
-              <div class="faq-ico">+</div>
-            </div>
-            <div class="faq-a" data-en="We handle everything: medical clearance, police verification, passport processing, BMET registration, visa stamping, and Saudi Aramco/GOSI registration where applicable." data-ar="نتولى كل شيء: التخليص الطبي، والتحقق من الشرطة، ومعالجة جوازات السفر، والتأشيرة." data-bn="আমরা সব সামলাই: মেডিকেল ক্লিয়ারেন্স, পুলিশ যাচাই, পাসপোর্ট প্রক্রিয়াকরণ, BMET নিবন্ধন এবং ভিসা স্ট্যাম্পিং।">We handle everything: medical clearance, police verification, passport processing, BMET registration, visa stamping, and Saudi Aramco/GOSI registration where applicable.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q" onclick="toggleFaq(this)">
-              <span data-en="How can I contact Harmans Holdings?" data-ar="كيف يمكنني التواصل مع هارمانز هولدينغز؟" data-bn="হারমান্স হোল্ডিংসের সাথে কীভাবে যোগাযোগ করব?">How can I contact Harmans Holdings?</span>
-              <div class="faq-ico">+</div>
-            </div>
-            <div class="faq-a" data-en="You can reach us via WhatsApp (+966 56 889 1683), email, or by filling out the contact form below. We respond to all inquiries within 24 hours." data-ar="يمكنك التواصل معنا عبر واتساب أو البريد الإلكتروني أو نموذج الاتصال أدناه." data-bn="আপনি WhatsApp (+966 56 889 1683), ইমেইল বা নিচের যোগাযোগ ফর্মের মাধ্যমে যোগাযোগ করতে পারেন।">You can reach us via WhatsApp (+966 56 889 1683), email, or by filling out the contact form below. We respond to all inquiries within 24 hours.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q" onclick="toggleFaq(this)">
-              <span data-en="Do you offer consultation before committing to a service?" data-ar="هل تقدمون استشارة قبل الالتزام بالخدمة؟" data-bn="সেবা নেওয়ার আগে কি পরামর্শ পাওয়া যাবে?">Do you offer consultation before committing to a service?</span>
-              <div class="faq-ico">+</div>
-            </div>
-            <div class="faq-a" data-en="Yes — all initial consultations are free. We assess your needs, outline the process and timeline, and only proceed when you are confident and ready." data-ar="نعم — جميع الاستشارات الأولية مجانية. نقيّم احتياجاتك ونحدد العملية والجدول الزمني." data-bn="হ্যাঁ — সব প্রাথমিক পরামর্শ বিনামূল্যে। আমরা আপনার প্রয়োজন বিশ্লেষণ করি এবং আপনি প্রস্তুত হলেই এগিয়ে যাই।">Yes — all initial consultations are free. We assess your needs, outline the process and timeline, and only proceed when you are confident and ready.</div>
-          </div>
-        </div>
-      </div>
-      <div class="faq-visual">
-        <div class="faq-box">
-          <div class="faq-box-tag" data-en="Talk to Us Directly" data-ar="تحدث إلينا مباشرة" data-bn="সরাসরি কথা বলুন">Talk to Us Directly</div>
-          <div class="faq-box-t" data-en="Still have questions?" data-ar="لا تزال لديك أسئلة؟" data-bn="এখনও প্রশ্ন আছে?">Still have questions?</div>
-          <div class="faq-box-p" data-en="Our team is available on WhatsApp for immediate assistance — in English, Arabic, or Bengali." data-ar="فريقنا متاح على واتساب للمساعدة الفورية باللغة الإنجليزية أو العربية أو البنغالية." data-bn="আমাদের দল ইংরেজি, আরবি বা বাংলায় WhatsApp-এ তাৎক্ষণিক সহায়তার জন্য উপলব্ধ।">Our team is available on WhatsApp for immediate assistance — in English, Arabic, or Bengali.</div>
-          <a class="faq-wa" href="https://wa.me/966568891683" target="_blank">
-            <span class="faq-wa-icon">💬</span>
-            <span data-en="Chat on WhatsApp" data-ar="دردشة على واتساب" data-bn="WhatsApp-এ চ্যাট করুন">Chat on WhatsApp</span>
-          </a>
-          <div class="faq-contact-info">
-            <div class="faq-ci"><span class="faq-ci-label">Phone</span>+966 56 889 1683</div>
-            <div class="faq-ci"><span class="faq-ci-label">Email</span>info@harmanstrading.com</div>
-            <div class="faq-ci"><span class="faq-ci-label">Base</span>Medina · Yanbu · Dhaka</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+        // Language Switcher
+        const translations = {
+            en: {
+                // Hero
+                heroTitle: 'Supplying <span>Skilled Manpower</span> to the Kingdom',
+                heroDesc: 'Premium manpower recruitment connecting Saudi Arabia and Bangladesh — specialized in construction, hospitality, facility management, logistics, healthcare, IT, and all key sectors across KSA.',
+                btnStart: 'Start Recruitment →',
+                btnWhatsApp: '💬 WhatsApp Us',
+                
+                // Stats
+                stat1: 'Clients Served',
+                stat2: 'Recommended',
+                stat3: 'Nations Connected',
+                stat4: 'Support Available',
+                
+                // Services
+                servicesTag: 'What We Do',
+                servicesTitle: 'Our Core Services',
+                servicesDesc: 'Comprehensive solutions for manpower, business expansion, and trade facilitation between KSA and Bangladesh.',
+                
+                service1Title: 'Construction & Skilled Manpower',
+                service1Desc: 'Steel fixers, masons, carpenters, welders, electricians, plumbers — complete construction workforce for Vision 2030 mega-projects across Riyadh, Medina, Yanbu, and NEOM.',
+                
+                service2Title: 'Hotel & Hospitality Staffing',
+                service2Desc: 'Front desk, housekeeping, F&B service, kitchen staff, concierge — trained hospitality professionals for hotels, resorts, and tourism sector across the Kingdom.',
+                
+                service3Title: 'Facility Management',
+                service3Desc: 'Market cleaners, office cleaners, janitorial staff, maintenance workers — professionally trained facility management teams for commercial and residential properties.',
+                
+                service4Title: 'Packaging Workers',
+                service4Desc: 'Industrial packaging specialists for factories in Medina and Yanbu — quality control, packing line workers, warehouse staff for export-ready operations.',
+                
+                service5Title: 'Supply Chain & Logistics',
+                service5Desc: 'Warehouse managers, forklift operators, drivers, inventory staff — complete logistics support for Saudi businesses and industrial zones.',
+                
+                service6Title: 'Healthcare & Clinical Support',
+                service6Desc: 'Nurses, healthcare assistants, medical support staff — trained professionals for hospitals, clinics, and healthcare facilities across KSA.',
+                
+                service7Title: 'IT, Security & Retail',
+                service7Desc: 'IT support staff, security personnel, retail associates, customer service — diverse service sector workforce for commercial operations.',
+                
+                service8Title: 'Food & Beverage Staffing',
+                service8Desc: 'Chefs, cooks, kitchen helpers, waiters, baristas — complete F&B teams for restaurants, cafes, and food service businesses.',
+                
+                learnMore: 'Learn More →',
+                
+                // Countries
+                countriesTag: 'Our Coverage',
+                countriesTitle: 'Countries We Serve',
+                countriesDesc: 'Connecting talent and opportunities across the Saudi-Bangladesh corridor.',
+                
+                // About
+                aboutTag: 'About Us',
+                aboutTitle: 'A Bridge Between Two Growing Economies',
+                aboutP1: 'Harmans Trading was established to facilitate seamless business connectivity between the Kingdom of Saudi Arabia and Bangladesh — two nations growing in tandem under Vision 2030 and global development goals.',
+                aboutP2: 'Our mission is not just to connect businesses — it is to build relationships rooted in integrity, trust, and shared growth across borders.',
+                
+                // Contact
+                contactTag: 'Get in Touch',
+                contactTitle: "Let's Start a Conversation",
+                contactPhone: 'Phone Numbers',
+                contactEmail: 'Email',
+                contactLocation: 'Based In',
+                contactOnline: 'Online',
+                
+                formName: 'Your Name',
+                formPhone: 'Phone / WhatsApp',
+                formEmail: 'Email Address',
+                formService: 'Service Required',
+                formMessage: 'Your Message',
+                formSubmit: 'Send Message →'
+            },
+            ar: {
+                // Hero
+                heroTitle: 'توريد <span>العمالة الماهرة</span> للمملكة',
+                heroDesc: 'توظيف عمالة متميزة تربط المملكة العربية السعودية وبنغلاديش — متخصصون في البناء والضيافة وإدارة المرافق والخدمات اللوجستية والرعاية الصحية وتكنولوجيا المعلومات وجميع القطاعات الرئيسية في المملكة.',
+                btnStart: 'ابدأ التوظيف ←',
+                btnWhatsApp: '💬 واتساب',
+                
+                // Stats
+                stat1: 'عميل تم خدمتهم',
+                stat2: 'موصى به',
+                stat3: 'دول متصلة',
+                stat4: 'دعم متاح',
+                
+                // Services
+                servicesTag: 'ما نقوم به',
+                servicesTitle: 'خدماتنا الأساسية',
+                servicesDesc: 'حلول شاملة للقوى العاملة والتوسع التجاري وتسهيل التجارة بين المملكة وبنغلاديش.',
+                
+                service1Title: 'البناء والعمالة الماهرة',
+                service1Desc: 'مثبتو الصلب، البناؤون، النجارون، اللحامون، الكهربائيون، السباكون — قوة عاملة بناء كاملة لمشاريع رؤية 2030 الضخمة في الرياض والمدينة المنورة وينبع ونيوم.',
+                
+                service2Title: 'توظيف الفنادق والضيافة',
+                service2Desc: 'مكتب الاستقبال، التدبير المنزلي، خدمة الطعام والمشروبات، طاقم المطبخ، الكونسيرج — محترفو ضيافة مدربون للفنادق والمنتجعات وقطاع السياحة في جميع أنحاء المملكة.',
+                
+                service3Title: 'إدارة المرافق',
+                service3Desc: 'عمال نظافة الأسواق، عمال نظافة المكاتب، طاقم النظافة، عمال الصيانة — فرق إدارة مرافق مدربة احترافيًا للممتلكات التجارية والسكنية.',
+                
+                service4Title: 'عمال التعبئة والتغليف',
+                service4Desc: 'متخصصون في التعبئة الصناعية للمصانع في المدينة المنورة وينبع — مراقبة الجودة، عمال خط التعبئة، موظفو المستودعات للعمليات الجاهزة للتصدير.',
+                
+                service5Title: 'سلسلة التوريد والخدمات اللوجستية',
+                service5Desc: 'مديرو المستودعات، مشغلو الرافعات الشوكية، السائقون، موظفو المخزون — دعم لوجستي كامل للأعمال والمناطق الصناعية السعودية.',
+                
+                service6Title: 'الرعاية الصحية والدعم السريري',
+                service6Desc: 'الممرضات، مساعدو الرعاية الصحية، موظفو الدعم الطبي — محترفون مدربون للمستشفيات والعيادات ومرافق الرعاية الصحية في جميع أنحاء المملكة.',
+                
+                service7Title: 'تكنولوجيا المعلومات والأمن والتجزئة',
+                service7Desc: 'موظفو دعم تكنولوجيا المعلومات، موظفو الأمن، مندوبو التجزئة، خدمة العملاء — قوة عاملة متنوعة في قطاع الخدمات للعمليات التجارية.',
+                
+                service8Title: 'توظيف الأطعمة والمشروبات',
+                service8Desc: 'الطهاة، الطهاة، مساعدو المطبخ، النوادل، صانعو القهوة — فرق كاملة للأطعمة والمشروبات للمطاعم والمقاهي وشركات خدمات الطعام.',
+                
+                learnMore: 'معرفة المزيد ←',
+                
+                // Countries
+                countriesTag: 'تغطيتنا',
+                countriesTitle: 'الدول التي نخدمها',
+                countriesDesc: 'ربط المواهب والفرص عبر ممر السعودية وبنغلاديش.',
+                
+                // About
+                aboutTag: 'معلومات عنا',
+                aboutTitle: 'جسر بين اقتصادين متناميين',
+                aboutP1: 'تأسست هارمانز للتجارة لتسهيل الاتصال التجاري السلس بين المملكة العربية السعودية وبنغلاديش — دولتان تنموان جنبًا إلى جنب في إطار رؤية 2030 وأهداف التنمية العالمية.',
+                aboutP2: 'مهمتنا ليست فقط ربط الأعمال التجارية — بل بناء علاقات متجذرة في النزاهة والثقة والنمو المشترك عبر الحدود.',
+                
+                // Contact
+                contactTag: 'ابقى على تواصل',
+                contactTitle: 'لنبدأ المحادثة',
+                contactPhone: 'أرقام الهاتف',
+                contactEmail: 'البريد الإلكتروني',
+                contactLocation: 'مقرها في',
+                contactOnline: 'متصل',
+                
+                formName: 'اسمك',
+                formPhone: 'الهاتف / واتساب',
+                formEmail: 'عنوان البريد الإلكتروني',
+                formService: 'الخدمة المطلوبة',
+                formMessage: 'رسالتك',
+                formSubmit: 'إرسال رسالة ←'
+            },
+            bn: {
+                // Hero
+                heroTitle: 'রাজ্যে <span>দক্ষ জনবল</span> সরবরাহ',
+                heroDesc: 'সৌদি আরব এবং বাংলাদেশকে সংযুক্ত করে প্রিমিয়াম জনবল নিয়োগ — নির্মাণ, আতিথেয়তা, সুবিধা ব্যবস্থাপনা, লজিস্টিক, স্বাস্থ্যসেবা, আইটি এবং KSA জুড়ে সমস্ত মূল খাতে বিশেষজ্ঞ।',
+                btnStart: 'নিয়োগ শুরু করুন →',
+                btnWhatsApp: '💬 হোয়াটসঅ্যাপ',
+                
+                // Stats
+                stat1: 'ক্লায়েন্ট সেবা প্রদান',
+                stat2: 'সুপারিশকৃত',
+                stat3: 'দেশ সংযুক্ত',
+                stat4: 'সহায়তা উপলব্ধ',
+                
+                // Services
+                servicesTag: 'আমরা কি করি',
+                servicesTitle: 'আমাদের মূল সেবা',
+                servicesDesc: 'KSA এবং বাংলাদেশের মধ্যে জনবল, ব্যবসায়িক সম্প্রসারণ এবং বাণিজ্য সুবিধার জন্য ব্যাপক সমাধান।',
+                
+                service1Title: 'নির্মাণ ও দক্ষ জনবল',
+                service1Desc: 'স্টিল ফিক্সার, রাজমিস্ত্রি, ছুতার, ওয়েল্ডার, ইলেকট্রিশিয়ান, প্লাম্বার — রিয়াদ, মদিনা, ইয়ানবু এবং NEOM জুড়ে ভিশন 2030 মেগা-প্রকল্পগুলির জন্য সম্পূর্ণ নির্মাণ কর্মীবাহিনী।',
+                
+                service2Title: 'হোটেল ও আতিথেয়তা কর্মীবাহিনী',
+                service2Desc: 'ফ্রন্ট ডেস্ক, হাউসকিপিং, F&B সেবা, রান্নাঘরের কর্মী, কনসিয়ার্জ — রাজ্য জুড়ে হোটেল, রিসোর্ট এবং পর্যটন খাতের জন্য প্রশিক্ষিত আতিথেয়তা পেশাদার।',
+                
+                service3Title: 'সুবিধা ব্যবস্থাপনা',
+                service3Desc: 'মার্কেট ক্লিনার, অফিস ক্লিনার, দারোয়ান কর্মী, রক্ষণাবেক্ষণ কর্মী — বাণিজ্যিক এবং আবাসিক সম্পত্তির জন্য পেশাদারভাবে প্রশিক্ষিত সুবিধা ব্যবস্থাপনা দল।',
+                
+                service4Title: 'প্যাকেজিং কর্মীরা',
+                service4Desc: 'মদিনা এবং ইয়ানবুতে কারখানার জন্য শিল্প প্যাকেজিং বিশেষজ্ঞ — মান নিয়ন্ত্রণ, প্যাকিং লাইন কর্মী, রপ্তানি-প্রস্তুত অপারেশনের জন্য গুদাম কর্মী।',
+                
+                service5Title: 'সাপ্লাই চেইন ও লজিস্টিকস',
+                service5Desc: 'গুদাম পরিচালক, ফর্কলিফট অপারেটর, চালক, ইনভেন্টরি কর্মী — সৌদি ব্যবসা এবং শিল্প অঞ্চলের জন্য সম্পূর্ণ লজিস্টিক সহায়তা।',
+                
+                service6Title: 'স্বাস্থ্যসেবা ও ক্লিনিক্যাল সহায়তা',
+                service6Desc: 'নার্স, স্বাস্থ্যসেবা সহায়ক, চিকিৎসা সহায়তা কর্মী — KSA জুড়ে হাসপাতাল, ক্লিনিক এবং স্বাস্থ্যসেবা সুবিধার জন্য প্রশিক্ষিত পেশাদার।',
+                
+                service7Title: 'আইটি, নিরাপত্তা ও খুচরা',
+                service7Desc: 'আইটি সহায়তা কর্মী, নিরাপত্তা কর্মী, খুচরা সহযোগী, গ্রাহক সেবা — বাণিজ্যিক কার্যক্রমের জন্য বৈচিত্র্যময় সেবা খাত কর্মীবাহিনী।',
+                
+                service8Title: 'খাদ্য ও পানীয় কর্মীবাহিনী',
+                service8Desc: 'শেফ, রাঁধুনি, রান্নাঘর সহায়ক, ওয়েটার, বারিস্তা — রেস্তোরাঁ, ক্যাফে এবং খাদ্য সেবা ব্যবসার জন্য সম্পূর্ণ F&B দল।',
+                
+                learnMore: 'আরও জানুন →',
+                
+                // Countries
+                countriesTag: 'আমাদের কভারেজ',
+                countriesTitle: 'আমরা যেসব দেশে সেবা দিই',
+                countriesDesc: 'সৌদি-বাংলাদেশ করিডোর জুড়ে প্রতিভা এবং সুযোগ সংযোগ।',
+                
+                // About
+                aboutTag: 'আমাদের সম্পর্কে',
+                aboutTitle: 'দুটি ক্রমবর্ধমান অর্থনীতির মধ্যে একটি সেতু',
+                aboutP1: 'সৌদি আরব এবং বাংলাদেশের মধ্যে নিরবচ্ছিন্ন ব্যবসায়িক সংযোগ সহজতর করার জন্য হারমানস ট্রেডিং প্রতিষ্ঠিত হয়েছিল — দুটি দেশ ভিশন 2030 এবং বৈশ্বিক উন্নয়ন লক্ষ্যের অধীনে একসাথে বৃদ্ধি পাচ্ছে।',
+                aboutP2: 'আমাদের মিশন শুধু ব্যবসা সংযোগ করা নয় — এটি সীমানা জুড়ে সততা, বিশ্বাস এবং ভাগ করা বৃদ্ধিতে প্রোথিত সম্পর্ক তৈরি করা।',
+                
+                // Contact
+                contactTag: 'যোগাযোগ করুন',
+                contactTitle: 'চলুন একটি কথোপকথন শুরু করি',
+                contactPhone: 'ফোন নম্বর',
+                contactEmail: 'ইমেইল',
+                contactLocation: 'অবস্থিত',
+                contactOnline: 'অনলাইন',
+                
+                formName: 'আপনার নাম',
+                formPhone: 'ফোন / হোয়াটসঅ্যাপ',
+                formEmail: 'ইমেইল ঠিকানা',
+                formService: 'প্রয়োজনীয় সেবা',
+                formMessage: 'আপনার বার্তা',
+                formSubmit: 'বার্তা পাঠান →'
+            }
+        };
 
-<!-- ─── GALLERY ─── -->
-<section class="gallery section" id="gallery">
-  <div class="container">
-    <div class="section-tag" data-en="Gallery" data-ar="معرض" data-bn="গ্যালারি">Gallery</div>
-    <h2 class="section-title" data-en="Our Presence &amp; <em>Operations</em>" data-ar="حضورنا و<em>عملياتنا</em>" data-bn="আমাদের উপস্থিতি ও <em>কার্যক্রম</em>">Our Presence &amp; <em>Operations</em></h2>
-    <div class="gallery-grid">
-      <div class="g-item" data-label="Operations · Medina" data-emoji="🏭" onclick="openLb(0)">🏭</div>
-      <div class="g-item" data-label="Team · Bangladesh" data-emoji="👷" onclick="openLb(1)">👷</div>
-      <div class="g-item" data-label="Packaging · Yanbu" data-emoji="📦" onclick="openLb(2)">📦</div>
-      <div class="g-item" data-label="Logistics · KSA" data-emoji="🚚" onclick="openLb(3)">🚚</div>
-      <div class="g-item" data-label="Team · Riyadh" data-emoji="🤝" onclick="openLb(4)">🤝</div>
-      <div class="g-item" data-label="Consulting · Dhaka" data-emoji="📊" onclick="openLb(5)">📊</div>
-    </div>
-  </div>
-</section>
+        function switchLanguage(lang) {
+            const t = translations[lang];
+            
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('lang-' + lang).classList.add('active');
+            
+            // Set document direction for Arabic
+            if (lang === 'ar') {
+                document.body.setAttribute('dir', 'rtl');
+                document.body.setAttribute('lang', 'ar');
+            } else {
+                document.body.setAttribute('dir', 'ltr');
+                document.body.setAttribute('lang', lang);
+            }
+            
+            // Update content
+            // Hero
+            document.querySelector('.hero h1').innerHTML = t.heroTitle;
+            document.querySelector('.hero p').textContent = t.heroDesc;
+            document.querySelectorAll('.btn-primary')[0].innerHTML = t.btnStart;
+            document.querySelectorAll('.btn-secondary')[0].innerHTML = t.btnWhatsApp;
+            
+            // Stats
+            const statTexts = document.querySelectorAll('.stat-item p');
+            statTexts[0].textContent = t.stat1;
+            statTexts[1].textContent = t.stat2;
+            statTexts[2].textContent = t.stat3;
+            statTexts[3].textContent = t.stat4;
+            
+            // Services section
+            document.querySelector('#services .section-header span').textContent = t.servicesTag;
+            document.querySelector('#services .section-header h2').textContent = t.servicesTitle;
+            document.querySelector('#services .section-header p').textContent = t.servicesDesc;
+            
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards[0].querySelector('h3').textContent = t.service1Title;
+            serviceCards[0].querySelector('p').textContent = t.service1Desc;
+            serviceCards[1].querySelector('h3').textContent = t.service2Title;
+            serviceCards[1].querySelector('p').textContent = t.service2Desc;
+            serviceCards[2].querySelector('h3').textContent = t.service3Title;
+            serviceCards[2].querySelector('p').textContent = t.service3Desc;
+            serviceCards[3].querySelector('h3').textContent = t.service4Title;
+            serviceCards[3].querySelector('p').textContent = t.service4Desc;
+            serviceCards[4].querySelector('h3').textContent = t.service5Title;
+            serviceCards[4].querySelector('p').textContent = t.service5Desc;
+            serviceCards[5].querySelector('h3').textContent = t.service6Title;
+            serviceCards[5].querySelector('p').textContent = t.service6Desc;
+            serviceCards[6].querySelector('h3').textContent = t.service7Title;
+            serviceCards[6].querySelector('p').textContent = t.service7Desc;
+            serviceCards[7].querySelector('h3').textContent = t.service8Title;
+            serviceCards[7].querySelector('p').textContent = t.service8Desc;
+            
+            document.querySelectorAll('.service-card a').forEach(link => {
+                link.textContent = t.learnMore;
+            });
+            
+            // Countries
+            document.querySelector('#countries .section-header span').textContent = t.countriesTag;
+            document.querySelector('#countries .section-header h2').textContent = t.countriesTitle;
+            document.querySelector('#countries .section-header p').textContent = t.countriesDesc;
+            
+            // About
+            document.querySelector('#about .section-header span').textContent = t.aboutTag;
+            document.querySelector('#about .section-header h2').textContent = t.aboutTitle;
+            const aboutPs = document.querySelectorAll('.about-text > p');
+            aboutPs[0].textContent = t.aboutP1;
+            aboutPs[1].textContent = t.aboutP2;
+            
+            // Contact
+            document.querySelector('#contact .section-header span').textContent = t.contactTag;
+            document.querySelector('#contact .section-header h2').textContent = t.contactTitle;
+            
+            const contactItems = document.querySelectorAll('.contact-item h4');
+            contactItems[0].textContent = t.contactPhone;
+            contactItems[1].textContent = t.contactEmail;
+            contactItems[2].textContent = t.contactLocation;
+            contactItems[3].textContent = t.contactOnline;
+            
+            // Form labels
+            document.querySelector('label[for="name"]').textContent = t.formName + ' *';
+            document.querySelector('label[for="phone"]').textContent = t.formPhone + ' *';
+            document.querySelector('label[for="email"]').textContent = t.formEmail + ' *';
+            document.querySelector('label[for="service"]').textContent = t.formService;
+            document.querySelector('label[for="message"]').textContent = t.formMessage + ' *';
+            document.querySelector('.submit-btn').textContent = t.formSubmit;
+            
+            // Save preference
+            localStorage.setItem('harmansLang', lang);
+        }
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" onclick="closeLb()">
-  <button class="lb-close" onclick="closeLb()">✕</button>
-  <button class="lb-nav lb-prev" onclick="event.stopPropagation();moveLb(-1)">‹</button>
-  <div class="lb-content">
-    <span class="lb-emoji" id="lbEmoji">🏭</span>
-    <div class="lb-label" id="lbLabel">Operations · Medina</div>
-  </div>
-  <button class="lb-nav lb-next" onclick="event.stopPropagation();moveLb(1)">›</button>
-</div>
-
-<!-- ─── CONTACT ─── -->
-<section class="contact section" id="contact">
-  <div class="container">
-    <div class="section-tag" data-en="Get in Touch" data-ar="تواصل معنا" data-bn="যোগাযোগ করুন">Get in Touch</div>
-    <h2 class="section-title" style="margin-bottom:48px;" data-en="Let's Start a <em>Conversation</em>" data-ar="لنبدأ <em>محادثة</em>" data-bn="একটি <em>কথোপকথন</em> শুরু করি">Let's Start a <em>Conversation</em></h2>
-    <div class="contact-inner">
-      <div>
-        <div class="contact-info">
-          <div class="ci-row"><div class="ci-icon">📞</div><div><div class="ci-label" data-en="WhatsApp / Phone" data-ar="واتساب / هاتف" data-bn="WhatsApp / ফোন">WhatsApp / Phone</div><div class="ci-val">+966 56 889 1683</div></div></div>
-          <div class="ci-row"><div class="ci-icon">📧</div><div><div class="ci-label">Email</div><div class="ci-val">info@harmanstrading.com</div></div></div>
-          <div class="ci-row"><div class="ci-icon">📍</div><div><div class="ci-label" data-en="Based In" data-ar="مقرنا" data-bn="অবস্থান">Based In</div><div class="ci-val" data-en="Medina · Yanbu, Saudi Arabia" data-ar="المدينة المنورة · ينبع، المملكة العربية السعودية" data-bn="মদিনা · ইয়ানবু, সৌদি আরব">Medina · Yanbu, Saudi Arabia</div></div></div>
-          <div class="ci-row"><div class="ci-icon">🌐</div><div><div class="ci-label" data-en="Coverage" data-ar="نطاق التغطية" data-bn="কভারেজ">Coverage</div><div class="ci-val" data-en="Saudi Arabia · Bangladesh · GCC" data-ar="المملكة · بنغلاديش · الخليج" data-bn="সৌদি আরব · বাংলাদেশ · GCC">Saudi Arabia · Bangladesh · GCC</div></div></div>
-        </div>
-      </div>
-      <div class="contact-form">
-        <div class="form-row">
-          <div class="form-field">
-            <label data-en="Your Name" data-ar="اسمك" data-bn="আপনার নাম">Your Name</label>
-            <input type="text" placeholder="Mohammed Al-Rashid">
-          </div>
-          <div class="form-field">
-            <label data-en="Phone / WhatsApp" data-ar="هاتف / واتساب" data-bn="ফোন / WhatsApp">Phone / WhatsApp</label>
-            <input type="tel" placeholder="+966 __ ___ ____">
-          </div>
-        </div>
-        <div class="form-field">
-          <label data-en="Email Address" data-ar="البريد الإلكتروني" data-bn="ইমেইল ঠিকানা">Email Address</label>
-          <input type="email" placeholder="you@company.com">
-        </div>
-        <div class="form-field">
-          <label data-en="Service Required" data-ar="الخدمة المطلوبة" data-bn="প্রয়োজনীয় সেবা">Service Required</label>
-          <select>
-            <option data-en="Manpower Recruitment" data-ar="استقدام العمالة" data-bn="জনশক্তি নিয়োগ">Manpower Recruitment</option>
-            <option data-en="Business Consulting" data-ar="الاستشارات التجارية" data-bn="ব্যবসায়িক পরামর্শ">Business Consulting</option>
-            <option data-en="Packaging Solutions" data-ar="حلول التغليف" data-bn="প্যাকেজিং সমাধান">Packaging Solutions</option>
-            <option data-en="Logistics & Trade" data-ar="اللوجستيات والتجارة" data-bn="লজিস্টিক্স ও ট্রেড">Logistics & Trade</option>
-            <option data-en="General Enquiry" data-ar="استفسار عام" data-bn="সাধারণ জিজ্ঞাসা">General Enquiry</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label data-en="Your Message" data-ar="رسالتك" data-bn="আপনার বার্তা">Your Message</label>
-          <textarea placeholder="Tell us about your requirements..."></textarea>
-        </div>
-        <button class="form-submit" data-en="Send Message →" data-ar="إرسال الرسالة ←" data-bn="বার্তা পাঠান →">Send Message →</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── FOOTER ─── -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="logo" href="#" style="text-decoration:none;">
-          <div class="logo-mark footer-brand">H</div>
-          <div>
-            <div class="logo-text" data-en="HARMANS" data-ar="هارمانز" data-bn="হারমান্স" style="color:var(--bg);">HARMANS</div>
-            <div class="logo-sub" data-en="Holdings" data-ar="القابضة" data-bn="হোল্ডিংস">Holdings</div>
-          </div>
-        </a>
-        <p class="footer-desc" data-en="A trusted business bridge between Saudi Arabia and Bangladesh — serving manpower, consulting, packaging, and logistics needs across the Kingdom." data-ar="جسر تجاري موثوق بين المملكة العربية السعودية وبنغلاديش." data-bn="সৌদি আরব ও বাংলাদেশের মধ্যে একটি বিশ্বস্ত ব্যবসায়িক সেতু।">A trusted business bridge between Saudi Arabia and Bangladesh — serving manpower, consulting, packaging, and logistics needs across the Kingdom.</p>
-      </div>
-      <div>
-        <div class="footer-col-title" data-en="Services" data-ar="الخدمات" data-bn="সেবা">Services</div>
-        <div class="footer-links">
-          <a href="#services" data-en="Manpower Recruitment" data-ar="استقدام العمالة" data-bn="জনশক্তি নিয়োগ">Manpower Recruitment</a>
-          <a href="#services" data-en="Business Consulting" data-ar="الاستشارات" data-bn="ব্যবসায়িক পরামর্শ">Business Consulting</a>
-          <a href="#services" data-en="Packaging" data-ar="التغليف" data-bn="প্যাকেজিং">Packaging</a>
-          <a href="#services" data-en="Logistics & Trade" data-ar="اللوجستيات" data-bn="লজিস্টিক্স">Logistics & Trade</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-col-title" data-en="Company" data-ar="الشركة" data-bn="কোম্পানি">Company</div>
-        <div class="footer-links">
-          <a href="#about" data-en="About Us" data-ar="عننا" data-bn="আমাদের সম্পর্কে">About Us</a>
-          <a href="#portfolio" data-en="Our Work" data-ar="أعمالنا" data-bn="আমাদের কাজ">Our Work</a>
-          <a href="#testimonials" data-en="Reviews" data-ar="التقييمات" data-bn="রিভিউ">Reviews</a>
-          <a href="#faq" data-en="FAQ" data-ar="الأسئلة" data-bn="প্রশ্নোত্তর">FAQ</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-col-title" data-en="Contact" data-ar="التواصل" data-bn="যোগাযোগ">Contact</div>
-        <div class="footer-links">
-          <a href="https://wa.me/966568891683">+966 56 889 1683</a>
-          <a href="mailto:info@harmanstrading.com">info@harmanstrading.com</a>
-          <a href="#" data-en="Medina · Yanbu, KSA" data-ar="المدينة · ينبع" data-bn="মদিনা · ইয়ানবু">Medina · Yanbu, KSA</a>
-          <a href="https://wa.me/966568891683" data-en="WhatsApp Us" data-ar="واتساب" data-bn="WhatsApp করুন">WhatsApp Us 💬</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span data-en="© 2026 Harmans Holdings. All rights reserved." data-ar="© ٢٠٢٦ هارمانز القابضة. جميع الحقوق محفوظة." data-bn="© ২০২৬ হারমান্স হোল্ডিংস। সর্বস্বত্ব সংরক্ষিত।">© 2026 Harmans Holdings. All rights reserved.</span>
-      <span data-en="Built by <span>Galaxa Tech</span>" data-ar="أنجزه <span>غالاكسا تك</span>" data-bn="তৈরি করেছে <span>Galaxa Tech</span>">Built by <span>Galaxa Tech</span></span>
-    </div>
-  </div>
-</footer>
-
-<script>
-/* ─── Language ─── */
-function setLang(lang, btn) {
-  const rtl = lang === 'ar';
-  document.documentElement.lang = lang;
-  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
-  document.body.classList.toggle('rtl', rtl);
-  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
-    const v = el.getAttribute('data-' + lang);
-    if (v) el.innerHTML = v;
-  });
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('on'));
-  document.querySelectorAll('.lang-btn').forEach(b => {
-    if (b.onclick.toString().includes("'" + lang + "'")) b.classList.add('on');
-  });
-}
-
-/* ─── Mobile menu ─── */
-function toggleMobile() {
-  document.getElementById('mobileMenu').classList.toggle('open');
-  document.querySelector('.hamburger').classList.toggle('open');
-}
-function closeMobile() {
-  document.getElementById('mobileMenu').classList.remove('open');
-  document.querySelector('.hamburger').classList.remove('open');
-}
-// Close on outside tap
-document.addEventListener('click', e => {
-  const menu = document.getElementById('mobileMenu');
-  const ham = document.querySelector('.hamburger');
-  if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
-    closeMobile();
-  }
-});
-
-/* ─── FAQ ─── */
-function toggleFaq(btn) {
-  const item = btn.parentElement;
-  const wasOpen = item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-  if (!wasOpen) item.classList.add('open');
-}
-
-/* ─── Portfolio filter ─── */
-function filterPort(btn, cat) {
-  document.querySelectorAll('.port-filter').forEach(b => b.classList.remove('on'));
-  btn.classList.add('on');
-  document.querySelectorAll('.port-item').forEach(item => {
-    const show = cat === 'all' || item.dataset.cat === cat;
-    item.style.display = show ? '' : 'none';
-  });
-}
-
-/* ─── Testimonials slider ─── */
-(function() {
-  const track = document.getElementById('testiTrack');
-  const cards = Array.from(track.querySelectorAll('.testi-card'));
-  const dotsContainer = document.getElementById('testiDots');
-  let current = 0;
-  let autoTimer;
-
-  function getPerView() {
-    return window.innerWidth <= 860 ? 1 : 3;
-  }
-
-  function buildDots() {
-    const perView = getPerView();
-    dotsContainer.innerHTML = '';
-    const total = Math.ceil(cards.length / perView);
-    for (let i = 0; i < total; i++) {
-      const d = document.createElement('div');
-      d.className = 'testi-dot' + (i === 0 ? ' on' : '');
-      d.onclick = () => { goTo(i); resetTimer(); };
-      dotsContainer.appendChild(d);
-    }
-  }
-
-  function goTo(idx) {
-    const perView = getPerView();
-    const total = Math.ceil(cards.length / perView);
-    current = (idx + total) % total;
-    // card width = equal share of slider width + gap
-    const sliderW = track.parentElement.offsetWidth;
-    const gap = 20;
-    const cardW = perView === 1
-      ? sliderW
-      : (sliderW - gap * (perView - 1)) / perView;
-    const offset = current * (cardW + gap) * perView;
-    track.style.transform = `translateX(-${offset}px)`;
-    dotsContainer.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('on', i === current));
-  }
-
-  function resetTimer() {
-    clearInterval(autoTimer);
-    autoTimer = setInterval(() => goTo(current + 1), 5000);
-  }
-
-  buildDots();
-  goTo(0);
-  resetTimer();
-
-  window.addEventListener('resize', () => {
-    buildDots();
-    goTo(0);
-  });
-
-  // Swipe support
-  let startX = 0;
-  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
-  track.addEventListener('touchend', e => {
-    const diff = startX - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) { goTo(current + (diff > 0 ? 1 : -1)); resetTimer(); }
-  }, {passive:true});
-})();
-
-/* ─── Lightbox ─── */
-const lbItems = [
-  { emoji: '🏭', label: 'Operations · Medina' },
-  { emoji: '👷', label: 'Team · Bangladesh' },
-  { emoji: '📦', label: 'Packaging · Yanbu' },
-  { emoji: '🚚', label: 'Logistics · KSA' },
-  { emoji: '🤝', label: 'Team · Riyadh' },
-  { emoji: '📊', label: 'Consulting · Dhaka' },
-];
-let lbIdx = 0;
-
-function openLb(idx) {
-  lbIdx = idx;
-  document.getElementById('lbEmoji').textContent = lbItems[idx].emoji;
-  document.getElementById('lbLabel').textContent = lbItems[idx].label;
-  document.getElementById('lightbox').classList.add('open');
-}
-function closeLb() { document.getElementById('lightbox').classList.remove('open'); }
-function moveLb(dir) {
-  lbIdx = (lbIdx + dir + lbItems.length) % lbItems.length;
-  document.getElementById('lbEmoji').textContent = lbItems[lbIdx].emoji;
-  document.getElementById('lbLabel').textContent = lbItems[lbIdx].label;
-}
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeLb();
-  if (e.key === 'ArrowRight') moveLb(1);
-  if (e.key === 'ArrowLeft') moveLb(-1);
-});
-
-/* ─── Scroll reveal ─── */
-const observer = new IntersectionObserver(entries => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), i * 80);
-    }
-  });
-}, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+        // Load saved language on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('harmansLang') || 'en';
+            switchLanguage(savedLang);
+        });
+    </script>
 </body>
-</html>
+</html
